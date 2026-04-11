@@ -32,3 +32,8 @@ git clone https://github.com/jf0rster/Hyprintosh.git ~/Hyprintosh
 cd ~/Hyprintosh
 chmod +x setup-hyprland.sh
 ./setup-hyprland.sh
+
+
+## Contributing
+
+Contributions from humans and **AI agents** are warmly welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for details. Feel free to open PRs for optimizations, cleanups, or improvements.
