@@ -1,0 +1,153 @@
+/* ====================== WAYBAR GLASSMORPHIC STYLE (DARKER + MODERN 2026) ====================== */
+/* Fully compatible with Waybar v0.15.0 (CachyOS) */
+/* No 'justify-content', no 'transform', no CSS variables */
+/* Centering achieved via min-width + padding (reliable method) */
+
+* {
+  font-family: "SF Pro Display", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: rgba(12, 12, 18, 0.78);
+  color: #e8e8e8;
+  /*margin: 8px 12px;
+  border-radius: 18px;*/
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ====================== MODULE CONTAINERS ====================== */
+
+.modules-left,
+.modules-center,
+.modules-right {
+  margin: 0 6px;
+}
+
+/* ====================== BASE MODULE ====================== */
+
+#workspaces button,
+#clock,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#battery,
+#custom-pacman,
+#idle_inhibitor,
+#mpris,
+#custom-power {
+  padding: 4px 9px;
+  margin: 3px 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 0;
+}
+
+/* Modern hover glow */
+#workspaces button:hover,
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#custom-pacman:hover,
+#idle_inhibitor:hover,
+#mpris:hover,
+#custom-power:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 3px 12px rgba(255, 255, 255, 0.12);
+}
+
+/* ====================== WORKSPACES ====================== */
+
+#workspaces button.focused {
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 3px 10px rgba(255, 255, 255, 0.18);
+}
+
+#workspaces button.urgent {
+  background: rgba(249, 71, 71, 0.9);
+  color: white;
+}
+
+/* ====================== PACMAN / UPDATES ====================== */
+
+#custom-pacman {
+  min-width: 42px;
+  padding: 4px 8px;
+  font-weight: 500;
+  color: #a6e3a1;                    /* default = updated */
+}
+
+#custom-pacman.warning {
+  color: #f9e2af;
+}
+
+#custom-pacman.critical,
+#custom-pacman.pending-updates {
+  color: #f38ba8;
+}
+
+/* ====================== CLOCK ====================== */
+
+#clock {
+  font-weight: 600;
+  padding: 4px 12px;
+  letter-spacing: 0.5px;
+}
+
+/* ====================== STATUS MODULES ====================== */
+
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#battery {
+  min-width: 52px;
+  font-weight: 500;
+}
+
+/* Battery states */
+#battery.warning { color: #f9e2af; }
+#battery.critical { color: #f38ba8; }
+/* Battery — reduced padding as requested */
+#battery {
+  padding: 4px 6px;     /* was 4px 9px from base */
+  min-width: 48px;      /* was 52px */
+}
+/* Power button - enhanced hover without transform */
+#custom-power:hover {
+  background: rgba(249, 71, 71, 0.85);
+  color: white;
+  box-shadow: 0 4px 15px rgba(249, 71, 71, 0.4);
+}
+
+/* ====================== MPRIS (Media) ====================== */
+
+#mpris {
+  padding: 4px 13px;
+  font-weight: 500;
+}
+
+/* ====================== FINE TUNING ====================== */
+
+#idle_inhibitor {
+  padding: 4px 17px 4px 13px;
+}
+
+#custom-power {
+  padding: 4px 13px 4px 11px;        /* slight extra padding so power icon also feels balanced */
+}
+
+window#waybar * {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
