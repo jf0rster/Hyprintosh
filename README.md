@@ -2,7 +2,7 @@
 
 **A minimal, performant, and clean Hyprland + Waybar setup** — designed for speed, simplicity, and daily use.
 
-![Hyprintosh Preview](https://via.placeholder.com/800x450/1e1e2e/89b4fa?text=Hyprintosh+Preview)  
+![Hyprintosh Preview](https://github.com/jf0rster/Hyprintosh/blob/main/screenshots/desktop.png)  
 *(Add your actual screenshots here — e.g., `screenshots/desktop.png`)*
 
 ## ✨ Features
