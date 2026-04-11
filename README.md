@@ -18,6 +18,29 @@
 
 Perfect for users who want a beautiful yet distraction-free Hyprland experience without bloat.
 
+## ⚙️ Keybindings (excerpt)
+
+|Keybinding|Action|
+|---|---|
+|Super + Enter|Open terminal|
+|Super + Q|Close window|
+|Super + D|Open wofi launcher|
+|Super + S|Screenshot (region)|
+|Super + V|Clipboard history|
+|Super + Shift + R|Reload Hyprland|
+
+## 🎨 Customization
+
+Edit colors and styles in ~/.config/waybar/style.css
+Add your wallpapers to ~/.config/hypr/wallpapers/ and update hyprpaper.conf
+Modular Hyprland config allows easy sourcing of additional files
+
+## 🛠️ Dependencies (installed automatically)
+
+Core: hyprland, waybar, hyprpaper, hyprlock, hypridle
+Utils: wofi, dunst, wl-clipboard, cliphist, brightnessctl, pipewire + wireplumber, slurp, grim (for screenshots)
+Fonts & Theming: ttf-jetbrains-mono-nerd, nwg-look
+
 ## 🚀 Quick Installation
 
 ### Prerequisites
