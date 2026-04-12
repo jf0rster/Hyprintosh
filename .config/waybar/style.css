@@ -1,7 +1,5 @@
-/* ====================== WAYBAR GLASSMORPHIC STYLE (DARKER + MODERN 2026) ====================== */
-/* Fully compatible with Waybar v0.15.0 (CachyOS) */
-/* No 'justify-content', no 'transform', no CSS variables */
-/* Centering achieved via min-width + padding (reliable method) */
+/* ====================== WAYBAR GLASSMORPHIC STYLE ====================== */
+/* Hyprintosh — compatible with Waybar v0.15+ (CachyOS/Arch)              */
 
 * {
   font-family: "SF Pro Display", "JetBrainsMono Nerd Font", sans-serif;
@@ -38,16 +36,18 @@ window#waybar {
 #custom-pacman,
 #idle_inhibitor,
 #mpris,
+#tray,
 #custom-power {
   padding: 4px 9px;
   margin: 3px 3px;
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.07);
-  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 0;
 }
 
-/* Modern hover glow */
+/* Hover glow */
 #workspaces button:hover,
 #clock:hover,
 #cpu:hover,
@@ -66,7 +66,8 @@ window#waybar {
 
 /* ====================== WORKSPACES ====================== */
 
-#workspaces button.focused {
+/* FIX: Hyprland uses .active, NOT .focused (sway uses .focused) */
+#workspaces button.active {
   background: rgba(255, 255, 255, 0.28);
   box-shadow: 0 3px 10px rgba(255, 255, 255, 0.18);
 }
@@ -76,13 +77,34 @@ window#waybar {
   color: white;
 }
 
+/* Empty workspaces — slightly dimmer */
+#workspaces button.empty {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ====================== TRAY ====================== */
+
+#tray {
+  padding: 4px 6px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: rgba(249, 71, 71, 0.5);
+  border-radius: 11px;
+}
+
 /* ====================== PACMAN / UPDATES ====================== */
 
 #custom-pacman {
   min-width: 42px;
   padding: 4px 8px;
   font-weight: 500;
-  color: #a6e3a1;                    /* default = updated */
+  color: #a6e3a1;
 }
 
 #custom-pacman.warning {
@@ -102,6 +124,20 @@ window#waybar {
   letter-spacing: 0.5px;
 }
 
+/* ====================== TOOLTIPS ====================== */
+
+tooltip {
+  background: rgba(12, 12, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #e8e8e8;
+}
+
+tooltip label {
+  color: #e8e8e8;
+  padding: 4px 8px;
+}
+
 /* ====================== STATUS MODULES ====================== */
 
 #cpu,
@@ -115,25 +151,63 @@ window#waybar {
 }
 
 /* Battery states */
-#battery.warning { color: #f9e2af; }
-#battery.critical { color: #f38ba8; }
-/* Battery — reduced padding as requested */
-#battery {
-  padding: 4px 6px;     /* was 4px 9px from base */
-  min-width: 48px;      /* was 52px */
-}
-/* Power button - enhanced hover without transform */
-#custom-power:hover {
-  background: rgba(249, 71, 71, 0.85);
-  color: white;
-  box-shadow: 0 4px 15px rgba(249, 71, 71, 0.4);
+#battery.warning {
+  color: #f9e2af;
 }
 
-/* ====================== MPRIS (Media) ====================== */
+#battery.critical {
+  color: #f38ba8;
+  animation: blink 1s linear infinite;
+}
+
+#battery.full,
+#battery.plugged {
+  color: #a6e3a1;
+}
+
+@keyframes blink {
+  to { color: #ffffff; }
+}
+
+#battery {
+  padding: 4px 6px;
+  min-width: 48px;
+}
+
+/* Temperature warning */
+#temperature.critical {
+  color: #f38ba8;
+}
+
+/* Network disconnected */
+#network.disconnected {
+  color: #f38ba8;
+}
+
+/* Muted audio */
+#pulseaudio.muted {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Idle inhibitor active */
+#idle_inhibitor.activated {
+  color: #f9e2af;
+}
+
+/* ====================== MPRIS ====================== */
 
 #mpris {
   padding: 4px 13px;
   font-weight: 500;
+}
+
+#mpris.paused {
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+#mpris.stopped {
+  color: rgba(255, 255, 255, 0.25);
 }
 
 /* ====================== FINE TUNING ====================== */
@@ -143,7 +217,13 @@ window#waybar {
 }
 
 #custom-power {
-  padding: 4px 13px 4px 11px;        /* slight extra padding so power icon also feels balanced */
+  padding: 4px 13px 4px 11px;
+}
+
+#custom-power:hover {
+  background: rgba(249, 71, 71, 0.85);
+  color: white;
+  box-shadow: 0 4px 15px rgba(249, 71, 71, 0.4);
 }
 
 window#waybar * {
