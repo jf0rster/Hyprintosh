@@ -1,4 +1,7 @@
 // -*- mode: jsonc -*-
+// ================================================
+// Hyprintosh — Waybar Config
+// ================================================
 {
   "height": 34,
   "spacing": 6,
@@ -13,6 +16,7 @@
   ],
 
   "modules-right": [
+    "tray",
     "custom/pacman",
     "idle_inhibitor",
     "pulseaudio",
@@ -29,104 +33,162 @@
   // MODULE CONFIGS
   //////////////////////
 
-  "idle_inhibitor": {
+  // ── Workspaces ──────────────────────────────
+  "hyprland/workspaces": {
     "format": "{icon}",
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    // Prevent cursor from warping to the new workspace on scroll
+    "warp-on-scroll": false,
+    // Hide special workspaces (discord, magic) from the bar
+    "show-special": false,
     "format-icons": {
-      "activated": "",
-      "deactivated": ""
+      "active": "●",
+      "default": "○",
+      "urgent": "⚠"
     }
   },
 
-  "clock": {
-    "format": " {:%H:%M}",
-    "format-alt": " {:%Y-%m-%d}",
-    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+  // ── Active window title ──────────────────────
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 60,
+    "separate-outputs": true
   },
 
-  "cpu": {
-    "format": " {usage}%",
-    "interval": 8
-  },
-
-  "memory": {
-    "format": " {used:0.1f}G",
-    "interval": 8
-  },
-
-  "temperature": {
-    "critical-threshold": 80,
-    "format": "{temperatureC}°C {icon}",
-    "format-icons": ["", "", ""],
-    "interval": 8
-  },
-
-  "network": {
-    "format-wifi": " {signalStrength}%",
-    "format-ethernet": " {ipaddr}",
-    "format-disconnected": "⚠",
-    "tooltip-format": "{ifname} → {gwaddr}\nIP: {ipaddr}",
-    "interval": 30
-  },
-
-  "custom/pacman": {
-    "format": "{icon}{0}",
-    "return-type": "json",
-    "format-icons": {
-      "pending-updates": " ",
-      "updated": ""
-    },
-    "exec-if": "which waybar-updates",
-    "exec": "waybar-updates",
-    "interval": 300,   // 5 minutes – very efficient
-    "min-length": 3,          // helps with alignment
-    "max-length": 6
-  },
-
+  // ── MPRIS media ─────────────────────────────
   "mpris": {
     "format": "{player_icon} {artist} - {title}",
-    "format-paused": "{player_icon}  {artist} - {title}",
+    "format-paused": "{player_icon}  {artist} - {title}",
+    "tooltip-format": "{title}\nby {artist}\n{album}",
     "player": "playerctld",
     "max-length": 50,
     "on-click": "playerctl play-pause",
     "on-click-right": "playerctl next",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
     "player-icons": {
-      "default": "",
-      "spotify": ""
+      "default": "",
+      "spotify": ""
     }
   },
 
-  "hyprland/window": {
-    "format": "{}",
-    "separate-outputs": true  // Shows active window per monitor
+  // ── System tray ─────────────────────────────
+  // Shows nm-applet, blueman, etc. Move before clock for visibility.
+  "tray": {
+    "spacing": 8,
+    "icon-size": 16
   },
 
-  "hyprland/workspaces": {
+  // ── Update checker ───────────────────────────
+  "custom/pacman": {
+    "format": "{icon}{0}",
+    "return-type": "json",
+    "format-icons": {
+      "pending-updates": " ",
+      "updated": ""
+    },
+    "exec-if": "which waybar-updates",
+    "exec": "waybar-updates",
+    "interval": 300,
+    "min-length": 3,
+    "max-length": 6
+  },
+
+  // ── Idle inhibitor ───────────────────────────
+  "idle_inhibitor": {
     "format": "{icon}",
-    "on-scroll-up": "hyprctl dispatch workspace e+1",
-    "on-scroll-down": "hyprctl dispatch workspace e-1"
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    },
+    "tooltip-format-activated": "Idle inhibitor ON",
+    "tooltip-format-deactivated": "Idle inhibitor OFF"
   },
 
+  // ── Audio ────────────────────────────────────
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": "",
+    "format-muted": " muted",
     "format-icons": {
-      "default": ["", "", ""]
+      "default": ["", "", ""]
     },
-    "on-click": "pavucontrol"
+    // Scroll on the module to change volume
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{desc} — {volume}%"
   },
 
+  // ── Network ──────────────────────────────────
+  "network": {
+    "format-wifi": " {signalStrength}%",
+    "format-ethernet": " {ipaddr}",
+    // Interface is up but has no IP yet (common during DHCP / VPN)
+    "format-linked": " (no IP)",
+    "format-disconnected": "⚠ offline",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr} → {gwaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr} → {gwaddr}",
+    "interval": 30,
+    "on-click": "alacritty -e nmtui"
+  },
+
+  // ── CPU ──────────────────────────────────────
+  "cpu": {
+    "format": " {usage}%",
+    "tooltip-format": "CPU: {usage}%\nLoad: {load}",
+    "interval": 8
+  },
+
+  // ── Memory ───────────────────────────────────
+  "memory": {
+    "format": " {used:0.1f}G",
+    "tooltip-format": "Used: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G",
+    "interval": 8
+  },
+
+  // ── Temperature ──────────────────────────────
+  "temperature": {
+    "critical-threshold": 80,
+    "format": "{temperatureC}°C {icon}",
+    "format-icons": ["", "", ""],
+    "tooltip-format": "CPU temp: {temperatureC}°C",
+    "interval": 8
+  },
+
+  // ── Battery ──────────────────────────────────
   "battery": {
     "states": {
       "warning": 30,
       "critical": 15
     },
     "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": " {capacity}%",
-    "tooltip-format": "{time}",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    // Distinct state when fully charged and plugged in
+    "format-full": " full",
+    "tooltip-format": "{timeTo}\nHealth: {health}%",
     "interval": 30
   },
 
+  // ── Clock ────────────────────────────────────
+  "clock": {
+    "format": " {:%H:%M}",
+    "format-alt": " {:%Y-%m-%d}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#cdd6f4'><b>{}</b></span>",
+        "weeks": "<span color='#89dceb'><b>W{}</b></span>",
+        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+
+  // ── Power menu ───────────────────────────────
   "custom/power": {
     "format": "⏻",
     "tooltip": false,
