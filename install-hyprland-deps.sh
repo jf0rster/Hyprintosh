@@ -1,29 +1,44 @@
 #!/bin/bash
+
 # ================================================
-# Hyprland Dependencies Installer for CachyOS
-# (KDE base + your exact config files)
+# Hyprland Dependencies Installer for Arch/CachyOS
 # ================================================
-# This script installs ONLY the packages actually referenced
-# in your provided config files (waybar, hyprland, wofi, scripts, keybinds, etc.).
-# It uses --needed so already-installed packages are skipped.
-# Run it with: bash install-hyprland-deps.sh
+# Installs all packages required by Hyprintosh configs.
+# Uses --needed so already-installed packages are skipped.
+# Run with: bash install-hyprland-deps.sh
 
 set -euo pipefail
 
-echo "🚀 Starting Hyprland dependency installation (CachyOS)..."
-echo "📦 Packages required by your configs:"
+# ── Colors ──────────────────────────────────────
+GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
+log()   { echo -e "${GREEN}[✓] $1${NC}"; }
+warn()  { echo -e "${YELLOW}[!] $1${NC}"; }
+error() { echo -e "${RED}[✗] $1${NC}"; exit 1; }
 
+# ── Root check ──────────────────────────────────
+[[ $EUID -eq 0 ]] && error "Run as a normal user, not root."
+
+# ── AUR helper detection ─────────────────────────
+AUR_HELPER=""
+for helper in yay paru; do
+    if command -v "$helper" &>/dev/null; then
+        AUR_HELPER="$helper"
+        break
+    fi
+done
+[[ -z "$AUR_HELPER" ]] && warn "No AUR helper (yay/paru) found. AUR packages will be skipped."
+
+# ── Official repo packages ───────────────────────
 PACKAGES=(
-    # Core Hyprland + your autostart / keybinds
+    # Core Hyprland stack
     hyprland
     hypridle
     hyprlock
     hyprpaper
     xdg-desktop-portal-hyprland
 
-    # Waybar + all modules you use
+    # Waybar
     waybar
-    waybar-updates          # custom/pacman module
 
     # Launcher + power menu
     wofi
@@ -31,40 +46,67 @@ PACKAGES=(
     # Notifications
     dunst
 
-    # Audio / Media (pulseaudio module + mpris)
+    # Audio
+    pipewire
+    pipewire-pulse
+    wireplumber
     pavucontrol
-    playerctl
-    playerctld              # required because you set "player": "playerctld" in mpris
 
-    # Clipboard (your $clipboard in autostart.conf)
+    # Media / MPRIS
+    playerctl   # includes playerctld — no separate package needed
+
+    # Clipboard
     cliphist
     wl-clipboard
 
-    # Brightness keys (XF86MonBrightnessUp/Down in keybinds.conf)
+    # Screenshot tools (keybinds.conf: Super+S)
+    grim
+    slurp
+
+    # Brightness (keybinds.conf: XF86MonBrightness*)
     brightnessctl
 
-    # Terminal + File manager (explicitly set in autostart.conf + keybinds.conf)
+    # Terminal + file manager (autostart / keybinds)
     alacritty
     dolphin
+
+    # Fonts
+    ttf-jetbrains-mono-nerd
+
+    # Theming
+    nwg-look
+
+    # Polkit agent (needed for privilege prompts under Hyprland)
+    polkit-gnome
 )
 
-# Update database first (safe and fast)
-echo "🔄 Syncing package databases..."
-sudo pacman -Sy --noconfirm
+# ── AUR-only packages ────────────────────────────
+AUR_PACKAGES=(
+    waybar-updates   # custom pacman module for Waybar
+)
 
-# Install only what's missing
-echo "📥 Installing missing dependencies..."
+echo "🚀 Starting Hyprland dependency installation..."
+
+# Full sync + upgrade in one shot (safe on Arch — never -Sy alone)
+log "Syncing package databases and upgrading system..."
+sudo pacman -Syu --noconfirm
+
+log "Installing official packages (skipping already-installed)..."
 sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"
 
+if [[ -n "$AUR_HELPER" ]]; then
+    log "Installing AUR packages via $AUR_HELPER..."
+    "$AUR_HELPER" -S --needed --noconfirm "${AUR_PACKAGES[@]}"
+else
+    warn "Skipping AUR packages (${AUR_PACKAGES[*]}) — install an AUR helper first."
+fi
+
 echo ""
-echo "✅ All dependencies from your config files are now installed!"
+log "All dependencies installed!"
 echo ""
-echo "Next steps you should do manually:"
-echo "   1. Copy your config files to the right places:"
-echo "      ~/.config/waybar/          (config.jsonc, style.css, wofi-power.css, scripts/)"
-echo "      ~/.config/hypr/            (all your .conf files)"
-echo "   2. Add playerctld to autostart if you want mpris to work perfectly:"
-echo "      echo 'exec-once = playerctld' >> ~/.config/hypr/autostart.conf"
-echo "   3. Reboot or run: hyprctl reload"
+echo "Next steps:"
+echo "  1. Copy configs:  cp -r .config/* ~/.config/"
+echo "     Or run:        ./setup-hyprland.sh  (handles this automatically)"
+echo "  2. Reload/start:  hyprctl reload  OR  Hyprland"
 echo ""
-echo "Your setup (waybar glassmorphic, power menu, mpris, brightness keys, etc.) is now ready! 🎉"
+echo "🎉 Done!"
