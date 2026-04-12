@@ -77,7 +77,7 @@ PACKAGES=(
     nwg-look
 
     # Polkit agent (needed for privilege prompts under Hyprland)
-    polkit-gnome
+    polkit-kde-agent
 )
 
 # ── AUR-only packages ────────────────────────────
