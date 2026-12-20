@@ -63,15 +63,15 @@ done
 
 [[ "$DEPS_ONLY" == true && "$NO_DEPS" == true ]] && error "Cannot combine --deps-only and --no-deps."
 
-# ── Arch extra packages (36) + optional AUR (1) ─
+# ── Arch extra packages (40) + optional AUR (1) ─
 PACKAGES=(
     hyprland hyprland-guiutils hypridle hyprlock hyprpaper hyprpolkitagent
     hyprsunset hyprpicker hyprshutdown xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     waybar nwg-dock-hyprland rofi swaync libnotify
     pipewire pipewire-pulse wireplumber hyprpwcenter ttf-material-symbols-variable playerctl
-    cliphist wl-clipboard grim slurp satty jq
+    cliphist wl-clipboard wl-clip-persist grim slurp satty jq
     brightnessctl alacritty dolphin
-    inter-font ttf-jetbrains-mono-nerd nwg-look qt6ct stow
+    inter-font ttf-jetbrains-mono-nerd adw-gtk-theme papirus-icon-theme breeze-cursors nwg-look qt6ct stow
 )
 AUR_PACKAGES=(waybar-updates)
 
@@ -157,7 +157,7 @@ backup_file() {
 }
 
 is_preserved_user_path() {
-    [[ "$1" == "hypr/custom.lua" || "$1" == "hypr/wallpapers" || "$1" == hypr/wallpapers/* ]]
+    [[ "$1" == "hypr/custom.lua" || "$1" == "hypr/wallpapers" || "$1" == hypr/wallpapers/* || "$1" == "qt6ct/qt6ct.conf" ]]
 }
 
 list_repo_config_files() {
@@ -259,7 +259,7 @@ migrate_legacy() {
 # ── 3. Stow & Copy deployment ───────────────────
 prune_dangling_symlinks() {
     local sub link pruned=0
-    for sub in hypr waybar rofi swaync nwg-dock-hyprland uwsm; do
+    for sub in hypr waybar rofi swaync nwg-dock-hyprland alacritty gtk-3.0 gtk-4.0 qt6ct uwsm; do
         [[ -d "$CONFIG_DIR/$sub" ]] || continue
         while IFS= read -r -d '' link; do
             if [[ ! -e "$link" ]] && is_repo_symlink "$link"; then
@@ -388,6 +388,36 @@ EOF
     fi
 }
 
+configure_theming() {
+    local qt6ct_conf="$CONFIG_DIR/qt6ct/qt6ct.conf"
+    if [[ ! -f "$qt6ct_conf" ]]; then
+        mkdir -p "$(dirname "$qt6ct_conf")"
+        cat > "$qt6ct_conf" <<EOF
+[Appearance]
+color_scheme_path=$CONFIG_DIR/qt6ct/colors/hyprintosh.conf
+custom_palette=true
+icon_theme=Papirus-Dark
+standard_dialogs=xdgdesktopportal
+style=Fusion
+
+[Fonts]
+fixed="JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+general="Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+EOF
+        log "Seeded dark qt6ct config at $qt6ct_conf."
+    fi
+
+    if command -v gsettings &>/dev/null && gsettings list-schemas 2>/dev/null | grep -qx 'org.gnome.desktop.interface'; then
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface cursor-theme 'breeze_cursors' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface font-name 'Inter 10' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 10' 2>/dev/null || true
+        log "Applied GTK/portal dark theme defaults via gsettings."
+    fi
+}
+
 # ── 4. Systemd user services ────────────────────
 enable_services() {
     if ! command -v systemctl &>/dev/null || ! systemctl --user show-environment &>/dev/null; then
@@ -439,7 +469,9 @@ if [[ "$DEPS_ONLY" == true ]]; then
 fi
 
 mkdir -p "$CONFIG_DIR/hypr/wallpapers" "$CONFIG_DIR/waybar" "$CONFIG_DIR/nwg-dock-hyprland" \
-    "$CONFIG_DIR/rofi" "$CONFIG_DIR/swaync" "$HOME/Pictures/Screenshots" "$STATE_DIR"
+    "$CONFIG_DIR/rofi" "$CONFIG_DIR/swaync" "$CONFIG_DIR/alacritty" \
+    "$CONFIG_DIR/gtk-3.0" "$CONFIG_DIR/gtk-4.0" "$CONFIG_DIR/qt6ct/colors" \
+    "$HOME/Pictures/Screenshots" "$STATE_DIR"
 
 DEPLOY_MODE="$(resolve_deploy_mode)"
 migrate_legacy
@@ -447,6 +479,7 @@ if [[ "$DEPLOY_MODE" == "copy" ]]; then deploy_copy; else deploy_stow; fi
 printf '%s\n' "$DEPLOY_MODE" > "$MODE_FILE"
 ensure_executable_scripts
 deploy_dock_entries
+configure_theming
 enable_services
 
 if (( BACKED_UP == 1 )); then warn "Previous conflicting/legacy files backed up to: $BACKUP_DIR"; fi

@@ -1,0 +1,45 @@
+# ================================================
+# Hyprintosh — Alacritty Liquid Glass Config
+# ================================================
+# Pairs with Hyprland's acrylic blur and macOS 27 palette.
+
+[window]
+opacity = 0.84
+padding = { x = 14, y = 12 }
+dynamic_padding = true
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+size = 11.5
+
+[colors.primary]
+background = "#14141c"
+foreground = "#f5f5f7"
+
+[colors.selection]
+text = "#ffffff"
+background = "#0a84ff"
+
+[colors.cursor]
+text = "#14141c"
+cursor = "#f5f5f7"
+
+[colors.normal]
+black   = "#1c1c24"
+red     = "#ff453a"
+green   = "#30d158"
+yellow  = "#ffd60a"
+blue    = "#0a84ff"
+magenta = "#bf5af2"
+cyan    = "#64d2ff"
+white   = "#e5e5ea"
+
+[colors.bright]
+black   = "#48484a"
+red     = "#ff6961"
+green   = "#34c759"
+yellow  = "#ffe042"
+blue    = "#409cff"
+magenta = "#da8fff"
+cyan    = "#70d7ff"
+white   = "#ffffff"

@@ -55,7 +55,9 @@ end
 
 -- ── Environment Variables ────────────────────────────
 hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "breeze_cursors")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_THEME", "breeze_cursors")
 hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
@@ -89,6 +91,7 @@ end
 hl.on("hyprland.start", function()
     hl.exec_cmd("pgrep -f 'wl-paste.*--type text.*cliphist' >/dev/null || wl-paste --type text --watch cliphist store")
     hl.exec_cmd("pgrep -f 'wl-paste.*--type image.*cliphist' >/dev/null || wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("pgrep -x wl-clip-persist >/dev/null || wl-clip-persist --clipboard regular")
     hl.exec_cmd("pgrep -x playerctld >/dev/null || playerctld daemon")
     hl.exec_cmd("pgrep -x swaync >/dev/null || swaync")
     hl.exec_cmd("pgrep -x waybar >/dev/null || waybar")
