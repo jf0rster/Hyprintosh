@@ -7,18 +7,21 @@ This file defines mandatory engineering rules for AI coding agents working in th
 | Path | Responsibility |
 | :--- | :--- |
 | `.config/hypr/hyprland.lua` | Entry point; loads the 4 modules + optional gitignored `custom.lua` |
-| `.config/hypr/modules/system.lua` | App vars, `ecosystem.enforce_permissions`, `hl.permission`, sysfs GPU detection, env vars, monitor default, autostart |
+| `.config/hypr/modules/system.lua` | App vars, `ecosystem.enforce_permissions`, `hl.permission`, sysfs GPU detection, env vars (`breeze_cursors`), monitor default, autostart (`cliphist`, `wl-clip-persist --clipboard regular`, dock) |
 | `.config/hypr/modules/appearance.lua` | Minimal non-default `general`, `dwindle`, `misc`, `xwayland`, `decoration` (acrylic blur, squircle rounding), `input`, curves, springs, gestures |
 | `.config/hypr/modules/rules.lua` | `hl.window_rule` and `hl.layer_rule` (opaque media/browsers/fullscreen, PiP, dialogs, privacy, blur rules) |
 | `.config/hypr/modules/keybinds.lua` | All `hl.bind` entries (each with `description` for the live Rofi cheatsheet) + pure-Lua Gamemode toggle |
 | `.config/hypr/custom.lua.example` | Documented template for machine-local gitignored `~/.config/hypr/custom.lua` overrides |
 | `.config/hypr/hypr*.conf` | Companion Hypr ecosystem configs: `hyprtoolkit.conf`, `hyprlock.conf`, `hypridle.conf`, `hyprpaper.conf`, `hyprsunset.conf` |
 | `.config/hypr/scripts/` | `screenshot.sh`, `keybinds_cheatsheet.sh` |
-| `.config/waybar/` | `config.jsonc` and `style.css` — minimal macOS 27 Golden Gate Liquid Glass menu bar + `scripts/power_menu.sh` |
+| `.config/waybar/` | `config.jsonc`, `style.css` (minimal macOS 27 Golden Gate Liquid Glass menu bar), `scripts/power_menu.sh`, `scripts/wifi_menu.sh` |
 | `.config/nwg-dock-hyprland/` | `dock.sh` (auto-hide left dock + Home/Downloads/Trash helpers) and `style.css` |
 | `.config/swaync/` | `config.json` and `style.css` — macOS 27 Control Center (DND, volume, universal `brightnessctl` slider, MPRIS, notifications) |
-| `.config/rofi/` | `config.rasi` and `theme.rasi` — Spotlight-style Liquid Glass launcher |
-| `setup-hyprland.sh` | Single source of truth for Arch `extra` packages (36), optional AUR (1), sysfs GPU packages, legacy migration, Stow/copy deploy, dock `.desktop` entries & pin seeding, systemd user services |
+| `.config/rofi/` | `config.rasi` and `theme.rasi` — Spotlight-style Liquid Glass launcher & unified menu engine |
+| `.config/alacritty/alacritty.toml` | Minimal Liquid Glass Alacritty v0.17 config (`opacity = 0.84`, `JetBrainsMono Nerd Font`, macOS palette) |
+| `.config/gtk-{3.0,4.0}/settings.ini` | Dark `adw-gtk3-dark`, `Papirus-Dark` icons, `breeze_cursors`, `Inter 10` UI font |
+| `.config/qt6ct/colors/hyprintosh.conf` | Dark 22-role Qt 6.6+ Liquid Glass + Apple Blue color palette for `dolphin` and Qt6 apps |
+| `setup-hyprland.sh` | Single source of truth for Arch `extra` packages (40), optional AUR (1), sysfs GPU packages, legacy migration, Stow/copy deploy, dock `.desktop` entries & pin seeding, `qt6ct.conf` seeding & `gsettings` dark defaults, systemd user services |
 | `update.sh` | Safe fast-forward updater invoking `setup-hyprland.sh --sync` and reloading changed live-session components |
 
 ## Mandatory Rules
@@ -28,7 +31,7 @@ This file defines mandatory engineering rules for AI coding agents working in th
 - Stay strictly on **Hyprland v0.57.2+ Lua configuration (`hl.*`)**:
   - Do **not** reintroduce legacy `.conf` Hyprland configs (`hyprland.conf`, `monitors.conf`, etc.).
   - Do **not** use deprecated directives such as `windowrulev2`, legacy dispatcher strings outside `hyprctl dispatch 'hl.dsp.*'`, or `uwsm` wrappers (use native `start-hyprland` and Hyprland's built-in `hyprland-session.target`).
-- Always verify CLI flags, CSS selectors, JSON schemas, and `.desktop` filenames against upstream documentation or source before writing them.
+- Always verify CLI flags, CSS selectors, JSON/TOML/INI schemas, and `.desktop` filenames against upstream documentation or source before writing them.
 
 ### 2. Minimalism & Zero Redundant Defaults
 - **Never set options that already equal upstream defaults** unless explicitly overriding a behavior or documenting why a non-default is needed.
@@ -38,7 +41,8 @@ This file defines mandatory engineering rules for AI coding agents working in th
 
 ### 3. Native Hypr Ecosystem & Arch `extra` First
 - Prefer official Hyprland tools over third-party replacements: `start-hyprland`, `hyprtoolkit.conf`, `hyprlock`, `hypridle`, `hyprpaper`, `hyprsunset`, `hyprpicker`, `hyprshutdown`, `hyprpwcenter`, `hyprpolkitagent`, `hyprland-guiutils`.
-- Prefer packages from **Arch `extra`** over AUR packages or heavy desktop shell frameworks. The repository targets **36 official Arch `extra` packages + 1 optional AUR package (`waybar-updates`)**. Do not add new AUR dependencies without strong justification and explicit maintainer approval.
+- Prefer packages from **Arch `extra`** over AUR packages or heavy desktop shell frameworks. The repository targets **40 official Arch `extra` packages + 1 optional AUR package (`waybar-updates`)**. Do not add new AUR dependencies without strong justification and explicit maintainer approval.
+- Keep `wl-clip-persist --clipboard regular` (never `--clipboard both`, which causes unwanted primary-selection side effects in GTK apps).
 
 ### 4. Universal GPU & Hardware Safety
 - Support **Intel (`i915`/`xe`), AMD (`amdgpu`), NVIDIA, and hybrid PRIME laptops** cleanly:
@@ -50,25 +54,28 @@ This file defines mandatory engineering rules for AI coding agents working in th
 ### 5. macOS 27 Liquid Glass Visual Consistency
 - Keep all UI surfaces visually cohesive around translucent Liquid Glass, frosted rims, Apple Blue (`#0A84FF`), Apple semantic colors (`#30D158`, `#FFD60A`, `#FF453A`), and the `Inter` / `SF Pro` UI font stack with `JetBrainsMono Nerd Font` monospace fallback:
   - Hyprland borders (`border_size = 1`, frosted rim + subtle `#0A84FF` tint), `rounding = 14`, `rounding_power = 3`, `acrylic` blur.
-  - Waybar: slim 30px top bar, transparent items with hover-only pills, Arch logo power menu on left, bold active app name (`hyprland/window`), workspace dots, icon-only status items, Spotlight, Control Center, date/time clock. Do not re-add CPU/RAM/Temp inline widgets.
+  - Waybar: slim 30px top bar, transparent items with hover-only pills, Arch logo power menu on left, bold active app name (`hyprland/window`), workspace dots, icon-only status items, Spotlight, Control Center, date/time clock. Do not re-add CPU/RAM/Temp inline widgets or revert Wi-Fi to `nmtui`.
   - `nwg-dock-hyprland`: floating frosted vertical capsule on left edge (`-d` auto-hide), Rofi launcher button, Home/Downloads/Trash helpers.
   - SwayNC: translucent Control Center with DND, `volume`, universal `slider#brightness`, `mpris`, and `notifications`.
-  - Rofi: Spotlight-style glass card with Apple Blue selected row.
-  - `hyprtoolkit.conf` & `hyprlock.conf`: aligned colors, rounding, and `Inter` font.
+  - Rofi: single unified Spotlight-style glass card with Apple Blue selected row (apps, windows, clipboard, power menu, Wi-Fi picker, cheatsheet).
+  - Alacritty, GTK3/4 (`adw-gtk3-dark` + `Papirus-Dark` + `breeze_cursors`), Qt6 (`hyprintosh.conf`), `hyprtoolkit.conf`, & `hyprlock.conf`: aligned dark surfaces, rounding, Apple Blue accent, and `Inter` / `JetBrainsMono Nerd Font`.
 - Preserve the **Waybar 0.16 hover workaround (`#5460`)**: every `#custom-<name>:hover` rule must also include `*:hover > #custom-<name>`.
 
 ### 6. Single Source of Truth, Tool Quirks & User Data Preservation
 - Whenever packages, config files, directories, or scripts change, update **all** affected places together:
-  - `setup-hyprland.sh` (`PACKAGES`, `prune_dangling_symlinks`, `mkdir -p`, `ensure_executable_scripts`, `migrate_legacy`, quick tips).
+  - `setup-hyprland.sh` (`PACKAGES`, `prune_dangling_symlinks`, `mkdir -p`, `ensure_executable_scripts`, `is_preserved_user_path`, `migrate_legacy`, quick tips).
   - `update.sh` (live-session reload logic when a component's config changes).
   - `README.md` (package counts, keybindings table, feature summary, customization notes).
 - **Never overwrite user-owned state**:
   - `~/.config/hypr/custom.lua`
   - `~/.config/hypr/wallpapers/`
   - `~/.cache/nwg-dock-pinned` (seed only when the file does not exist!)
+  - `~/.config/qt6ct/qt6ct.conf` (seed only when the file does not exist!)
 - Respect **`nwg-dock-hyprland` implementation constraints**:
   - Its `Exec=` parser splits on spaces (`strings.Split(command, " ")`), so desktop entries used by the dock must have no quoted arguments or shell pipelines/operators in `Exec=`.
   - Its layer-shell namespaces are `nwg-dock` (dock window) and `hotspot` (invisible hover strip) — blur rules must match `^nwg-dock$` only, never `^hotspot$`.
+- Respect **`qt6ct` `color_scheme_path` constraint**:
+  - `qt6ct` resolves `color_scheme_path` literally via `QSettings` with **no `~` expansion**. Do not commit `.config/qt6ct/qt6ct.conf` with `~/...`; let `setup-hyprland.sh` seed it with the resolved `$CONFIG_DIR/qt6ct/colors/hyprintosh.conf` path.
 - Remember Stow behavior: `.config/` is stowed with `--no-folding`, and `custom.lua` / `wallpapers` are ignored.
 
 ### 7. Security Hardening
@@ -89,16 +96,19 @@ Run these checks before committing or opening a PR:
    bash -n setup-hyprland.sh update.sh .config/hypr/scripts/*.sh .config/waybar/scripts/*.sh .config/nwg-dock-hyprland/dock.sh
    shellcheck setup-hyprland.sh update.sh .config/hypr/scripts/*.sh .config/waybar/scripts/*.sh .config/nwg-dock-hyprland/dock.sh
    ```
-3. **Executable permissions** (must be mode `100755` in git index):
+3. **Executable permissions** (all 7 must be mode `100755` in git index):
    - `setup-hyprland.sh`
    - `update.sh`
    - `.config/hypr/scripts/keybinds_cheatsheet.sh`
    - `.config/hypr/scripts/screenshot.sh`
    - `.config/waybar/scripts/power_menu.sh`
+   - `.config/waybar/scripts/wifi_menu.sh`
    - `.config/nwg-dock-hyprland/dock.sh`
-4. **JSON / JSONC validity**:
+4. **Config validity**:
    - `.config/waybar/config.jsonc` parses cleanly after stripping `//` comments.
    - `.config/swaync/config.json` passes `jq empty`.
+   - `.config/alacritty/alacritty.toml` parses cleanly with `tomllib`.
+   - `.config/gtk-3.0/settings.ini`, `.config/gtk-4.0/settings.ini`, and `.config/qt6ct/colors/hyprintosh.conf` parse cleanly with `configparser` (22 `#AARRGGBB` roles per group in `hyprintosh.conf`).
 5. **GPU detection & setup sanity**:
    - `./setup-hyprland.sh --help` exits 0.
    - `./setup-hyprland.sh --print-gpu-pkgs` works with mock `SYSFS_PCI_DIR` fixtures for Intel, AMD, NVIDIA primary, and hybrid PRIME laptops.
@@ -107,6 +117,6 @@ Run these checks before committing or opening a PR:
    hyprctl reload && hyprctl configerrors
    ```
 7. **Docs & consistency**:
-   - Confirm no stale references to `uwsm`, legacy `.conf` Hyprland configs, removed Waybar modules (`cpu`/`memory`/`temperature`), or old neon accents (`#33ccff`/`#00ff99`).
+   - Confirm no stale references to `uwsm`, legacy `.conf` Hyprland configs, removed Waybar modules (`cpu`/`memory`/`temperature`), `nmtui`, or old neon accents (`#33ccff`/`#00ff99`).
    - Confirm `README.md` matches actual keybinds, flags, and package counts.
    - Use conventional commits (`feat:`, `fix:`, `perf:`, `docs:`, `refactor:`).

@@ -24,16 +24,16 @@ When opening a PR, mentioning which AI agent or tool assisted is optional but ap
 3. **Keep changes minimal and cohesive**:
    - Do not set options that already match upstream defaults.
    - Do not add AUR dependencies unless there is no viable Arch `extra` option and the trade-off is clearly justified.
-   - Preserve user-owned files (`~/.config/hypr/custom.lua`, `~/.config/hypr/wallpapers/`, `~/.cache/nwg-dock-pinned`).
+   - Preserve user-owned files (`~/.config/hypr/custom.lua`, `~/.config/hypr/wallpapers/`, `~/.cache/nwg-dock-pinned`, `~/.config/qt6ct/qt6ct.conf`).
    - Keep every `hl.bind` annotated with `description` so the live keybind cheatsheet stays accurate.
    - Update `setup-hyprland.sh`, `update.sh`, and `README.md` whenever packages, files, scripts, or keybindings change.
 4. **Verify your changes** before opening the PR:
    - Lua syntax: `luac -p .config/hypr/hyprland.lua .config/hypr/modules/*.lua`
    - Shell syntax & lint: `bash -n` and `shellcheck` on `setup-hyprland.sh`, `update.sh`, `.config/hypr/scripts/*.sh`, `.config/waybar/scripts/*.sh`, and `.config/nwg-dock-hyprland/dock.sh`
-   - Executable permissions: ensure all 6 `.sh` scripts stay mode `100755` in git
-   - JSON / JSONC validity: check `.config/swaync/config.json` with `jq empty` and verify `.config/waybar/config.jsonc` parses cleanly after stripping `//` comments
+   - Executable permissions: ensure all 7 `.sh` scripts stay mode `100755` in git
+   - Config validity: check `.config/swaync/config.json` with `jq empty`, `.config/waybar/config.jsonc` after stripping `//` comments, `.config/alacritty/alacritty.toml` (TOML), and GTK/Qt `.ini`/`.conf` files
    - GPU/setup checks: `./setup-hyprland.sh --help` and `./setup-hyprland.sh --print-gpu-pkgs`
-   - Live session (on Arch/CachyOS): run `hyprctl reload && hyprctl configerrors` and test Waybar, `nwg-dock-hyprland`, SwayNC, and Rofi visually
+   - Live session (on Arch/CachyOS): run `hyprctl reload && hyprctl configerrors` and test Waybar, `nwg-dock-hyprland`, SwayNC, Rofi, Alacritty, and Dolphin visually
 5. **Use conventional commit messages** (e.g., `feat: ...`, `fix: ...`, `perf: ...`, `docs: ...`, `refactor: ...`).
 6. **Open a pull request** summarizing:
    - What problem the change solves

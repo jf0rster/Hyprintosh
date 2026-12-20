@@ -11,11 +11,12 @@
 - **Universal GPU protection (Intel `i915`/`xe`, AMD `amdgpu`, NVIDIA & hybrid PRIME laptops)**: Pure-sysfs `boot_vga` checks handle the hardware without ever calling `lspci` and waking up a sleeping dGPU. Setup installs the right VA-API and Vulkan drivers automatically.
 - **Whole Hypr crew dressed in the same tailored suit**: `~/.config/hypr/hyprtoolkit.conf` dresses `hyprpwcenter`, `hyprpolkitagent`, `hyprshutdown`, and `hyprland-guiutils` in macOS 27 Liquid Glass with Apple Blue (`#0A84FF`) and `Inter` typography — right alongside `hyprlock` (frosted screenshot + `compositor_fade`), `hypridle`, `hyprpaper`, `hyprsunset`, and `hyprpicker`.
 - **macOS 27 Golden Gate polish**: `acrylic` blur variant, `rounding = 14` squircle corners (`rounding_power = 3`), frosted 1px glass rims with a subtle `#0A84FF` tint, deeper soft shadows, spring animations, opaque rules for browsers/video/fullscreen, fullscreen `video`/`game` VRR (`vrr = 3`), and a pure-Lua **Gamemode** switch (`Super + Shift + G`) when it's time to drop the flash and move fast.
-- **Waybar 0.16 top menu bar — stripped clean**: A slim 30px translucent Liquid Glass bar with hover-only pills, the Arch Linux power menu icon (``) on the left, bold active app name (`hyprland/window`), workspace dots, MPRIS media, monochrome icon-only tray/audio/network/battery, Keep Awake coffee cup, Spotlight (``), Control Center (`󰕮`), and the crisp date & time clock. No CPU, RAM, or Temp noise cluttering the table.
+- **Waybar 0.16 top menu bar — stripped clean**: A slim 30px translucent Liquid Glass bar with hover-only pills, the Arch Linux power menu icon (``) on the left, bold active app name (`hyprland/window`), workspace dots, MPRIS media, monochrome icon-only tray/audio/network/battery, Keep Awake coffee cup, Spotlight (``), Control Center (`󰕮`), and the crisp date & time clock. Click Wi-Fi for a Spotlight-styled Rofi network picker (`nmcli`) — no ugly `nmtui` screen ruining the mood, and zero CPU/RAM/Temp clutter.
 - **Auto-hide left app dock (`nwg-dock-hyprland`)**: Floats on the left edge as a frosted vertical capsule (`Super + B` to toggle) without shrinking your tiled territory. Comes pre-wired with the Rofi launcher button, core app pins (`Dolphin`, `Alacritty`, `Audio`), and handy **Home**, **Downloads**, and **Trash** shortcuts via clean `.desktop` files.
-- **Control Center (`SwayNC`) & Spotlight (`Rofi`)**: Native Wayland Rofi dressed like a 580px Liquid Glass Spotlight card, and SwayNC upgraded into a macOS 27 Control Center with Do Not Disturb, per-app volume, and a universal `brightnessctl` slider that behaves whether you're on Intel, AMD, or a desktop rig.
+- **Control Center (`SwayNC`) & Spotlight (`Rofi`)**: Native Wayland Rofi serves as the single unified Spotlight card (apps, window switcher, clipboard, power menu, Wi-Fi picker, keybind cheatsheet), while SwayNC handles Do Not Disturb, per-app volume, and a universal `brightnessctl` slider across Intel, AMD, and desktop rigs.
+- **Head-to-toe dark Liquid Glass theming (pure Arch `extra`)**: `Alacritty` ships translucent (`opacity = 0.84`) with `JetBrainsMono Nerd Font` and Apple semantic colors; GTK3/GTK4 get `adw-gtk3-dark`, `Papirus-Dark` icons, `breeze_cursors`, and `Inter 10` out of the box; and `dolphin` keeps its KDE tabs and split view dressed in a custom dark 22-role `qt6ct` palette (`hyprintosh.conf`).
 - **Locked doors, tight perimeter**: `ecosystem.enforce_permissions = true` keeps explicit screencopy allowlists for `grim`, `xdg-desktop-portal-hyprland`, `hyprlock`, and `hyprpicker`, while `no_screen_share = true` keeps password managers and polkit prompts out of view.
-- **Every trick in the briefcase**: `grim` + `slurp` + `satty` screenshots (`region`, `window`, `full`), `cliphist` text/image history, 3-finger swipe and pinch zoom gestures, and a searchable `Super + F1` / `Super + /` keybind cheatsheet so nobody forgets the house rules.
+- **Every trick in the briefcase**: `grim` + `slurp` + `satty` screenshots (`region`, `window`, `full`), `cliphist` text/image history plus `wl-clip-persist --clipboard regular` (so copied stuff doesn't vanish when you close a window), 3-finger swipe and pinch zoom gestures, and a searchable `Super + F1` / `Super + /` keybind cheatsheet so nobody forgets the house rules.
 
 ## ⌨️ House Rules (Keybindings)
 
@@ -56,18 +57,18 @@ Memorize 'em or pull up the cheat sheet with `Super + F1`. Either way, they neve
 - **Don't touch the main ledger — use `custom.lua`**: Copy `~/.config/hypr/custom.lua.example` to `~/.config/hypr/custom.lua` to override `kb_layout` (default: `"de"`), multi-monitor layouts, `decoration.wobble.enabled = true`, `decoration.blur.variant = "kawase"` (lighter on iGPU batteries), opt-in `render.direct_scanout = 2`, or personal keybinds (`custom.lua` is gitignored, so updates never touch it).
 - **Dock pins & folder shortcuts**: Right-click any icon in the left dock to pin/unpin, or edit `~/.cache/nwg-dock-pinned`. Setup only seeds that file once if it doesn't exist — your pinned lineup is sacred. Want to retire the dock? Remove the `dock.sh start` line in `~/.config/hypr/modules/system.lua` or run `pkill -x nwg-dock-hyprland`.
 - **Wallpaper**: Drop your favorite shot at `~/.config/hypr/wallpapers/wallpaper.jpg` (or point `~/.config/hypr/hyprpaper.conf` somewhere else). `hyprlock` uses a frosted screenshot backdrop, so it stays classy even before you pick a wallpaper.
-- **Liquid Glass palette**: Fine-tune native Hypr apps in `~/.config/hypr/hyprtoolkit.conf`, the top menu bar in `~/.config/waybar/style.css`, the dock in `~/.config/nwg-dock-hyprland/style.css`, Spotlight in `~/.config/rofi/theme.rasi`, and Control Center in `~/.config/swaync/style.css`.
+- **Liquid Glass palette & app theming**: Fine-tune native Hypr apps in `~/.config/hypr/hyprtoolkit.conf`, the top menu bar in `~/.config/waybar/style.css`, the dock in `~/.config/nwg-dock-hyprland/style.css`, Spotlight in `~/.config/rofi/theme.rasi`, Control Center in `~/.config/swaync/style.css`, terminal in `~/.config/alacritty/alacritty.toml`, GTK3/GTK4 in `~/.config/gtk-{3.0,4.0}/settings.ini`, and Qt6/Dolphin in `~/.config/qt6ct/colors/hyprintosh.conf` (setup only seeds `~/.config/qt6ct/qt6ct.conf` once if it doesn't exist).
 - **Night light schedule**: Adjust hours and color warmth in `~/.config/hypr/hyprsunset.conf`.
 
-## 🛠️ The Crew (36 Arch `extra` + 1 Optional AUR)
+## 🛠️ The Crew (40 Arch `extra` + 1 Optional AUR)
 
-All legitimate business — 36 straight from Arch `extra`, plus one optional associate from the AUR:
+All legitimate business — 40 straight from Arch `extra`, plus one optional associate from the AUR:
 
 - **Core Hyprland**: `hyprland`, `hyprland-guiutils`, `hypridle`, `hyprlock`, `hyprpaper`, `hyprpolkitagent`, `hyprsunset`, `hyprpicker`, `hyprshutdown`, `xdg-desktop-portal-hyprland`, `xdg-desktop-portal-gtk`
 - **Menu Bar, Dock, Spotlight & Control Center**: `waybar`, `nwg-dock-hyprland`, `rofi` (native Wayland v2.x), `swaync`, `libnotify`
 - **Audio & Media**: `pipewire`, `pipewire-pulse`, `wireplumber`, `hyprpwcenter`, `ttf-material-symbols-variable`, `playerctl`
-- **Clipboard & Screenshots**: `cliphist`, `wl-clipboard`, `grim`, `slurp`, `satty`, `jq`
-- **Tools, Fonts & Theming**: `brightnessctl`, `alacritty`, `dolphin`, `inter-font`, `ttf-jetbrains-mono-nerd`, `nwg-look`, `qt6ct`, `stow`
+- **Clipboard & Screenshots**: `cliphist`, `wl-clipboard`, `wl-clip-persist`, `grim`, `slurp`, `satty`, `jq`
+- **Tools, Fonts & Theming**: `brightnessctl`, `alacritty`, `dolphin`, `inter-font`, `ttf-jetbrains-mono-nerd`, `adw-gtk-theme`, `papirus-icon-theme`, `breeze-cursors`, `nwg-look`, `qt6ct`, `stow`
 - **Auto-detected GPU accel (`extra`)**: `intel-media-driver` + `vulkan-intel` (Intel), `vulkan-radeon` (AMD; `mesa` already provides AMD VA-API), `libva-nvidia-driver` (NVIDIA primary display when `nvidia-utils` is installed)
 - **AUR (optional)**: `waybar-updates`
 
@@ -103,7 +104,7 @@ Whenever word comes down from GitHub, run one command from the repo folder:
 ./update.sh
 ```
 
-`update.sh` checks for dirty hands in the working tree, shows you the incoming commits and diff, pulls cleanly with `git pull --ff-only`, installs any newly required packages (skipping `sudo` when everything's already accounted for), re-syncs Stow symlinks or copied files, wipes deleted upstream leftovers, leaves `~/.config/hypr/custom.lua`, `~/.config/hypr/wallpapers/`, and `~/.cache/nwg-dock-pinned` completely untouched, and safely reloads Hyprland, Waybar, `nwg-dock-hyprland`, SwayNC, and changed Hypr daemons inside a live session.
+`update.sh` checks for dirty hands in the working tree, shows you the incoming commits and diff, pulls cleanly with `git pull --ff-only`, installs any newly required packages (skipping `sudo` when everything's already accounted for), re-syncs Stow symlinks or copied files, wipes deleted upstream leftovers, leaves `~/.config/hypr/custom.lua`, `~/.config/hypr/wallpapers/`, `~/.cache/nwg-dock-pinned`, and `~/.config/qt6ct/qt6ct.conf` completely untouched, and safely reloads Hyprland, Waybar, `nwg-dock-hyprland`, SwayNC, and changed Hypr daemons inside a live session.
 
 Extra options:
 - `./update.sh --stash` — stash your local repo edits before pulling and put 'em right back afterward
