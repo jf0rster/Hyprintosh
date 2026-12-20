@@ -14,20 +14,20 @@ This file defines mandatory engineering rules for AI coding agents working in th
 | `.config/hypr/custom.lua.example` | Documented template for machine-local gitignored `~/.config/hypr/custom.lua` overrides |
 | `.config/hypr/hypr*.conf` | Companion Hypr ecosystem configs: `hyprtoolkit.conf`, `hyprlock.conf`, `hypridle.conf`, `hyprpaper.conf`, `hyprsunset.conf` |
 | `.config/hypr/scripts/` | `screenshot.sh`, `keybinds_cheatsheet.sh` |
-| `.config/waybar/` | `config.jsonc`, `style.css` (minimal macOS 27 Golden Gate Liquid Glass menu bar), `scripts/power_menu.sh`, `scripts/wifi_menu.sh` |
+| `.config/waybar/` | `config.jsonc`, `style.css` (minimal macOS 27 Golden Gate Liquid Glass menu bar), `scripts/power_menu.sh`, `scripts/wifi_menu.sh`, `scripts/check_updates.sh` |
 | `.config/nwg-dock-hyprland/` | `dock.sh` (auto-hide left dock + Home/Downloads/Trash helpers) and `style.css` |
 | `.config/swaync/` | `config.json` and `style.css` — macOS 27 Control Center (DND, volume, universal `brightnessctl` slider, MPRIS, notifications) |
 | `.config/rofi/` | `config.rasi` and `theme.rasi` — Spotlight-style Liquid Glass launcher & unified menu engine |
 | `.config/alacritty/alacritty.toml` | Minimal Liquid Glass Alacritty v0.17 config (`opacity = 0.84`, `JetBrainsMono Nerd Font`, macOS palette) |
 | `.config/gtk-{3.0,4.0}/settings.ini` | Dark `adw-gtk3-dark`, `Papirus-Dark` icons, `breeze_cursors`, `Inter 10` UI font |
 | `.config/qt6ct/colors/hyprintosh.conf` | Dark 22-role Qt 6.6+ Liquid Glass + Apple Blue color palette for `dolphin` and Qt6 apps |
-| `setup-hyprland.sh` | Single source of truth for Arch `extra` packages (40), optional AUR (1), sysfs GPU packages, legacy migration, Stow/copy deploy, dock `.desktop` entries & pin seeding, `qt6ct.conf` seeding & `gsettings` dark defaults, systemd user services |
+| `setup-hyprland.sh` | Single source of truth for official Arch packages (42: `core`/`extra`, zero AUR), sysfs GPU packages, legacy migration, Stow/copy deploy, dock `.desktop` entries & pin seeding, `qt6ct.conf` seeding & `gsettings` dark defaults, systemd user services |
 | `update.sh` | Safe fast-forward updater invoking `setup-hyprland.sh --sync` and reloading changed live-session components |
 
 ## Mandatory Rules
 
 ### 1. Verify Against the Live Hyprland Wiki & Upstream Releases
-- Before modifying Hyprland config keys, Lua API calls, dispatchers, window/layer rules, animations, or companion `hypr*.conf` files, **check the live [Hyprland Wiki](https://wiki.hypr.land/)** and current Arch `extra` package versions.
+- Before modifying Hyprland config keys, Lua API calls, dispatchers, window/layer rules, animations, or companion `hypr*.conf` files, **check the live [Hyprland Wiki](https://wiki.hypr.land/)** and current Arch `core`/`extra` package versions.
 - Stay strictly on **Hyprland v0.57.2+ Lua configuration (`hl.*`)**:
   - Do **not** reintroduce legacy `.conf` Hyprland configs (`hyprland.conf`, `monitors.conf`, etc.).
   - Do **not** use deprecated directives such as `windowrulev2`, legacy dispatcher strings outside `hyprctl dispatch 'hl.dsp.*'`, or `uwsm` wrappers (use native `start-hyprland` and Hyprland's built-in `hyprland-session.target`).
@@ -39,9 +39,9 @@ This file defines mandatory engineering rules for AI coding agents working in th
 - Keep every `hl.bind` annotated with a concise `description` so `.config/hypr/scripts/keybinds_cheatsheet.sh` stays automatically accurate.
 - Avoid speculative bloat, unused scripts, extra daemons, or unrequested framework migrations.
 
-### 3. Native Hypr Ecosystem & Arch `extra` First
+### 3. Native Hypr Ecosystem & Official Arch Repos (`core`/`extra`, Zero AUR)
 - Prefer official Hyprland tools over third-party replacements: `start-hyprland`, `hyprtoolkit.conf`, `hyprlock`, `hypridle`, `hyprpaper`, `hyprsunset`, `hyprpicker`, `hyprshutdown`, `hyprpwcenter`, `hyprpolkitagent`, `hyprland-guiutils`.
-- Prefer packages from **Arch `extra`** over AUR packages or heavy desktop shell frameworks. The repository targets **40 official Arch `extra` packages + 1 optional AUR package (`waybar-updates`)**. Do not add new AUR dependencies without strong justification and explicit maintainer approval.
+- Target **42 official Arch `core`/`extra` packages and zero AUR dependencies**. Do not introduce AUR dependencies or require `yay`/`paru` without explicit maintainer approval.
 - Keep `wl-clip-persist --clipboard regular` (never `--clipboard both`, which causes unwanted primary-selection side effects in GTK apps).
 
 ### 4. Universal GPU & Hardware Safety
@@ -96,13 +96,14 @@ Run these checks before committing or opening a PR:
    bash -n setup-hyprland.sh update.sh .config/hypr/scripts/*.sh .config/waybar/scripts/*.sh .config/nwg-dock-hyprland/dock.sh
    shellcheck setup-hyprland.sh update.sh .config/hypr/scripts/*.sh .config/waybar/scripts/*.sh .config/nwg-dock-hyprland/dock.sh
    ```
-3. **Executable permissions** (all 7 must be mode `100755` in git index):
+3. **Executable permissions** (all 8 must be mode `100755` in git index):
    - `setup-hyprland.sh`
    - `update.sh`
    - `.config/hypr/scripts/keybinds_cheatsheet.sh`
    - `.config/hypr/scripts/screenshot.sh`
    - `.config/waybar/scripts/power_menu.sh`
    - `.config/waybar/scripts/wifi_menu.sh`
+   - `.config/waybar/scripts/check_updates.sh`
    - `.config/nwg-dock-hyprland/dock.sh`
 4. **Config validity**:
    - `.config/waybar/config.jsonc` parses cleanly after stripping `//` comments.
@@ -117,6 +118,6 @@ Run these checks before committing or opening a PR:
    hyprctl reload && hyprctl configerrors
    ```
 7. **Docs & consistency**:
-   - Confirm no stale references to `uwsm`, legacy `.conf` Hyprland configs, removed Waybar modules (`cpu`/`memory`/`temperature`), `nmtui`, or old neon accents (`#33ccff`/`#00ff99`).
+   - Confirm no stale references to `uwsm`, legacy `.conf` Hyprland configs, removed Waybar modules (`cpu`/`memory`/`temperature`), `nmtui`, `waybar-updates` (or `yay`/`paru` as required prerequisites), or old neon accents (`#33ccff`/`#00ff99`).
    - Confirm `README.md` matches actual keybinds, flags, and package counts.
    - Use conventional commits (`feat:`, `fix:`, `perf:`, `docs:`, `refactor:`).
