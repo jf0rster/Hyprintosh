@@ -37,6 +37,7 @@ window#waybar {
 #idle_inhibitor,
 #mpris,
 #tray,
+#custom-notification,
 #custom-power {
   padding: 4px 9px;
   margin: 3px 3px;
@@ -47,7 +48,7 @@ window#waybar {
   min-height: 0;
 }
 
-/* Hover glow */
+/* Hover glow (*:hover > #custom-* works around Waybar 0.16 #5460) */
 #workspaces button:hover,
 #clock:hover,
 #cpu:hover,
@@ -57,9 +58,13 @@ window#waybar {
 #pulseaudio:hover,
 #battery:hover,
 #custom-pacman:hover,
+*:hover > #custom-pacman,
 #idle_inhibitor:hover,
 #mpris:hover,
-#custom-power:hover {
+#custom-notification:hover,
+*:hover > #custom-notification,
+#custom-power:hover,
+*:hover > #custom-power {
   background: rgba(255, 255, 255, 0.18);
   box-shadow: 0 3px 12px rgba(255, 255, 255, 0.12);
 }
@@ -144,8 +149,7 @@ tooltip label {
 #memory,
 #temperature,
 #network,
-#pulseaudio,
-#battery {
+#pulseaudio {
   min-width: 52px;
   font-weight: 500;
 }
@@ -172,6 +176,7 @@ tooltip label {
 #battery {
   padding: 4px 6px;
   min-width: 48px;
+  font-weight: 500;
 }
 
 /* Temperature warning */
@@ -216,11 +221,28 @@ tooltip label {
   padding: 4px 17px 4px 13px;
 }
 
+#custom-notification {
+  padding: 4px 12px;
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+  color: #33ccff;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none,
+#custom-notification.dnd-inhibited-notification,
+#custom-notification.dnd-inhibited-none {
+  color: rgba(249, 226, 175, 0.85);
+}
+
 #custom-power {
   padding: 4px 13px 4px 11px;
 }
 
-#custom-power:hover {
+#custom-power:hover,
+*:hover > #custom-power {
   background: rgba(249, 71, 71, 0.85);
   color: white;
   box-shadow: 0 4px 15px rgba(249, 71, 71, 0.4);

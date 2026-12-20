@@ -26,6 +26,7 @@
     "temperature",
     "battery",
     "clock",
+    "custom/notification",
     "custom/power"
   ],
 
@@ -36,13 +37,8 @@
   // ── Workspaces ──────────────────────────────
   "hyprland/workspaces": {
     "format": "{icon}",
-    "on-click": "activate",
-    "on-scroll-up": "hyprctl dispatch workspace e+1",
-    "on-scroll-down": "hyprctl dispatch workspace e-1",
-    // Prevent cursor from warping to the new workspace on scroll
-    "warp-on-scroll": false,
-    // Hide special workspaces (discord, magic) from the bar
-    "show-special": false,
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace = \"e+1\"})'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace = \"e-1\"})'",
     "format-icons": {
       "active": "●",
       "default": "○",
@@ -52,7 +48,6 @@
 
   // ── Active window title ──────────────────────
   "hyprland/window": {
-    "format": "{}",
     "max-length": 60,
     "separate-outputs": true
   },
@@ -62,23 +57,19 @@
     "format": "{player_icon} {artist} - {title}",
     "format-paused": "{player_icon}  {artist} - {title}",
     "tooltip-format": "{title}\nby {artist}\n{album}",
-    "player": "playerctld",
     "max-length": 50,
-    "on-click": "playerctl play-pause",
-    "on-click-right": "playerctl next",
     "on-scroll-up": "playerctl next",
     "on-scroll-down": "playerctl previous",
     "player-icons": {
-      "default": "",
-      "spotify": ""
+      "default": "󰎈",
+      "spotify": ""
     }
   },
 
   // ── System tray ─────────────────────────────
   // Shows nm-applet, blueman, etc. Move before clock for visibility.
   "tray": {
-    "spacing": 8,
-    "icon-size": 16
+    "spacing": 8
   },
 
   // ── Update checker ───────────────────────────
@@ -86,10 +77,10 @@
     "format": "{icon}{0}",
     "return-type": "json",
     "format-icons": {
-      "pending-updates": " ",
-      "updated": ""
+      "pending-updates": "󰏔 ",
+      "updated": "󰄬"
     },
-    "exec-if": "which waybar-updates",
+    "exec-if": "command -v waybar-updates",
     "exec": "waybar-updates",
     "interval": 300,
     "min-length": 3,
@@ -100,8 +91,8 @@
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
-      "activated": "",
-      "deactivated": ""
+      "activated": "󰈈",
+      "deactivated": "󰈉"
     },
     "tooltip-format-activated": "Idle inhibitor ON",
     "tooltip-format-deactivated": "Idle inhibitor OFF"
@@ -110,24 +101,24 @@
   // ── Audio ────────────────────────────────────
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": " muted",
+    "format-muted": "󰖁 muted",
     "format-icons": {
-      "default": ["", "", ""]
+      "default": ["󰕿", "󰖀", "󰕾"]
     },
     // Scroll on the module to change volume
     "scroll-step": 5,
-    "on-click": "pavucontrol",
+    "on-click": "hyprpwcenter",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "tooltip-format": "{desc} — {volume}%"
   },
 
   // ── Network ──────────────────────────────────
   "network": {
-    "format-wifi": " {signalStrength}%",
-    "format-ethernet": " {ipaddr}",
+    "format-wifi": "󰖩 {signalStrength}%",
+    "format-ethernet": "󰈀 {ipaddr}",
     // Interface is up but has no IP yet (common during DHCP / VPN)
-    "format-linked": " (no IP)",
-    "format-disconnected": "⚠ offline",
+    "format-linked": "󰈀 (no IP)",
+    "format-disconnected": "󰖪 offline",
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr} → {gwaddr}",
     "tooltip-format-ethernet": "{ifname}\n{ipaddr} → {gwaddr}",
     "interval": 30,
@@ -136,14 +127,14 @@
 
   // ── CPU ──────────────────────────────────────
   "cpu": {
-    "format": " {usage}%",
+    "format": " {usage}%",
     "tooltip-format": "CPU: {usage}%\nLoad: {load}",
     "interval": 8
   },
 
   // ── Memory ───────────────────────────────────
   "memory": {
-    "format": " {used:0.1f}G",
+    "format": " {used:0.1f}G",
     "tooltip-format": "Used: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G",
     "interval": 8
   },
@@ -152,7 +143,7 @@
   "temperature": {
     "critical-threshold": 80,
     "format": "{temperatureC}°C {icon}",
-    "format-icons": ["", "", ""],
+    "format-icons": ["", "", ""],
     "tooltip-format": "CPU temp: {temperatureC}°C",
     "interval": 8
   },
@@ -164,28 +155,49 @@
       "critical": 15
     },
     "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": " {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
     // Distinct state when fully charged and plugged in
-    "format-full": " full",
+    "format-full": "󰁹 full",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
     "tooltip-format": "{timeTo}\nHealth: {health}%",
     "interval": 30
   },
 
   // ── Clock ────────────────────────────────────
   "clock": {
-    "format": " {:%H:%M}",
-    "format-alt": " {:%Y-%m-%d}",
+    "format": "󰥔 {:%H:%M}",
+    "format-alt": "󰃭 {:%Y-%m-%d}",
     "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
     "calendar": {
-      "mode": "month",
-      "on-scroll": 1,
       "format": {
         "months": "<span color='#cdd6f4'><b>{}</b></span>",
         "weeks": "<span color='#89dceb'><b>W{}</b></span>",
         "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
       }
     }
+  },
+
+  // ── Notification Center (SwayNC) ─────────────
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚<span foreground='#f38ba8'><sup>●</sup></span>",
+      "none": "󰂜",
+      "dnd-notification": "󰂛<span foreground='#f38ba8'><sup>●</sup></span>",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󰂚<span foreground='#f38ba8'><sup>●</sup></span>",
+      "inhibited-none": "󰂜",
+      "dnd-inhibited-notification": "󰂛<span foreground='#f38ba8'><sup>●</sup></span>",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "command -v swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
   },
 
   // ── Power menu ───────────────────────────────

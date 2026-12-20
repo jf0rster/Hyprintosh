@@ -1,0 +1,63 @@
+/* ================================================
+ * Hyprintosh — SwayNC Dark Glassmorphic Theme
+ * Matches Waybar & Rofi palette
+ * ================================================ */
+
+* {
+  font-family: "SF Pro Display", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
+}
+
+.control-center {
+  background: rgba(12, 12, 18, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #e8e8e8;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  padding: 8px;
+}
+
+.widget-title {
+  margin: 6px 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.widget-title > button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8e8e8;
+  border: none;
+  border-radius: 9px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.widget-dnd {
+  margin: 6px 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.widget-mpris {
+  margin: 6px 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.notification-row .notification-background .notification {
+  background: rgba(18, 18, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  margin: 6px 8px;
+  padding: 6px;
+  color: #e8e8e8;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: rgba(243, 139, 168, 0.7);
+}

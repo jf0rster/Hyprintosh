@@ -1,0 +1,74 @@
+/* ================================================
+ * Hyprintosh — Dark Glassmorphic Rofi Theme
+ * Matches Waybar palette (rgba(12, 12, 18, ...))
+ * ================================================ */
+
+* {
+    bg:          rgba(12, 12, 18, 0.85);
+    bg-alt:      rgba(255, 255, 255, 0.08);
+    bg-selected: rgba(255, 255, 255, 0.18);
+    border-col:  rgba(255, 255, 255, 0.12);
+    fg:          #e8e8e8;
+    fg-muted:    rgba(232, 232, 232, 0.55);
+    accent:      #33ccff;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            520px;
+    border:           1px solid;
+    border-color:     @border-col;
+    border-radius:    14px;
+    background-color: @bg;
+    padding:          14px;
+}
+
+mainbox {
+    spacing: 10px;
+}
+
+inputbar {
+    padding:          10px 14px;
+    border-radius:    10px;
+    background-color: @bg-alt;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    false;
+    spacing:      4px;
+}
+
+element {
+    padding:       8px 12px;
+    border-radius: 9px;
+    spacing:       10px;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color:       #ffffff;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

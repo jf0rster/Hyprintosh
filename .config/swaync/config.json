@@ -1,0 +1,23 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "control-center-layer": "top",
+  "cssPriority": "user",
+  "control-center-margin-top": 10,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "timeout": 6,
+  "timeout-low": 3,
+  "control-center-width": 380,
+  "notification-window-width": 380,
+  "widgets": [
+    "title",
+    "dnd",
+    "mpris",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "button-text": "Clear"
+    }
+  }
+}

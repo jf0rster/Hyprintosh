@@ -1,0 +1,17 @@
+/* ================================================
+ * Hyprintosh — Rofi Configuration (Native Wayland v2+)
+ * ================================================ */
+
+configuration {
+    modes:               "drun,window,run";
+    show-icons:          true;
+    display-drun:        "Apps";
+    display-window:      "Windows";
+    display-run:         "Run";
+    drun-display-format: "{name}";
+    matching:            "fuzzy";
+    font:                "JetBrainsMono Nerd Font 12";
+    terminal:            "alacritty";
+}
+
+@theme "~/.config/rofi/theme.rasi"

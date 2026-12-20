@@ -1,0 +1,25 @@
+-- ================================================
+-- Hyprintosh — Machine-Local Overrides (Example)
+-- ================================================
+-- Copy this file to ~/.config/hypr/custom.lua to add personal
+-- overrides without causing merge conflicts on git pull.
+-- (custom.lua is listed in .gitignore.)
+
+-- Switch keyboard layout (e.g. "us", "at", "ch", "de")
+-- hl.config({ input = { kb_layout = "us" } })
+
+-- Explicit multi-monitor layout
+-- hl.monitor({ output = "DP-1",     mode = "2560x1440@165", position = "0x0",    scale = 1 })
+-- hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60",  position = "2560x0", scale = 1 })
+
+-- Enable v0.57 macOS/Compiz-style window wobble
+-- hl.config({ decoration = { wobble = { enabled = true } } })
+
+-- Lighter Kawase blur (saves battery on integrated GPUs)
+-- hl.config({ decoration = { blur = { variant = "kawase" } } })
+
+-- Opt-in direct scanout for fullscreen games (may cause blanking on some NVIDIA/Intel setups)
+-- hl.config({ render = { direct_scanout = 2 } })
+
+-- Extra personal keybind
+-- hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "Open browser" })
