@@ -1,96 +1,136 @@
-/* ====================== WAYBAR GLASSMORPHIC STYLE ====================== */
-/* Hyprintosh — compatible with Waybar v0.15+ (CachyOS/Arch)              */
+/* ====================== WAYBAR macOS 27 LIQUID GLASS ====================== */
+/* Hyprintosh — compatible with Waybar v0.15+ (CachyOS/Arch)                  */
 
 * {
-  font-family: "SF Pro Display", "JetBrainsMono Nerd Font", sans-serif;
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 13px;
   border: none;
   border-radius: 0;
+  min-height: 0;
 }
 
 window#waybar {
-  background: rgba(12, 12, 18, 0.78);
-  color: #e8e8e8;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: rgba(18, 18, 28, 0.42);
+  color: #f5f5f7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+window#waybar * {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 /* ====================== MODULE CONTAINERS ====================== */
 
-.modules-left,
-.modules-center,
-.modules-right {
-  margin: 0 6px;
+.modules-left {
+  margin-left: 8px;
 }
 
-/* ====================== BASE MODULE ====================== */
+.modules-right {
+  margin-right: 8px;
+}
 
+/* ====================== BASE MODULE (transparent until hover) ====================== */
+
+#custom-logo,
+#window,
 #workspaces button,
-#clock,
-#cpu,
-#memory,
-#temperature,
-#network,
-#pulseaudio,
-#battery,
-#custom-pacman,
-#idle_inhibitor,
 #mpris,
 #tray,
-#custom-notification,
-#custom-power {
-  padding: 4px 9px;
-  margin: 3px 3px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.07);
-  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  min-height: 0;
+#custom-pacman,
+#idle_inhibitor,
+#pulseaudio,
+#network,
+#battery,
+#custom-spotlight,
+#custom-control-center,
+#clock {
+  padding: 2px 8px;
+  margin: 3px 1px;
+  border-radius: 7px;
+  background: transparent;
+  color: #f5f5f7;
+  transition: background 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Hover glow (*:hover > #custom-* works around Waybar 0.16 #5460) */
+/* Hover pill (*:hover > #custom-* works around Waybar 0.16 #5460) */
+#custom-logo:hover,
+*:hover > #custom-logo,
 #workspaces button:hover,
-#clock:hover,
-#cpu:hover,
-#memory:hover,
-#temperature:hover,
-#network:hover,
-#pulseaudio:hover,
-#battery:hover,
+#mpris:hover,
 #custom-pacman:hover,
 *:hover > #custom-pacman,
 #idle_inhibitor:hover,
-#mpris:hover,
-#custom-notification:hover,
-*:hover > #custom-notification,
-#custom-power:hover,
-*:hover > #custom-power {
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 3px 12px rgba(255, 255, 255, 0.12);
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-spotlight:hover,
+*:hover > #custom-spotlight,
+#custom-control-center:hover,
+*:hover > #custom-control-center,
+#clock:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
-/* ====================== WORKSPACES ====================== */
+/* ====================== LEFT MENU BAR ====================== */
 
-/* FIX: Hyprland uses .active, NOT .focused (sway uses .focused) */
+#custom-logo {
+  font-size: 15px;
+  color: #ffffff;
+  padding: 2px 10px;
+}
+
+#window {
+  font-weight: 700;
+  color: #ffffff;
+  padding: 2px 10px 2px 6px;
+}
+
+#workspaces {
+  margin: 0 4px;
+}
+
+#workspaces button {
+  padding: 2px 6px;
+  font-size: 11px;
+  color: rgba(245, 245, 247, 0.55);
+}
+
+/* Hyprland uses .active, NOT .focused */
 #workspaces button.active {
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 3px 10px rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+#workspaces button.empty {
+  color: rgba(245, 245, 247, 0.28);
 }
 
 #workspaces button.urgent {
-  background: rgba(249, 71, 71, 0.9);
-  color: white;
+  background: rgba(255, 69, 58, 0.85);
+  color: #ffffff;
 }
 
-/* Empty workspaces — slightly dimmer */
-#workspaces button.empty {
-  color: rgba(255, 255, 255, 0.3);
+#mpris {
+  font-weight: 500;
+  padding: 2px 10px;
+  color: rgba(245, 245, 247, 0.9);
 }
 
-/* ====================== TRAY ====================== */
+#mpris.paused {
+  color: rgba(245, 245, 247, 0.5);
+  font-style: italic;
+}
+
+#mpris.stopped {
+  color: rgba(245, 245, 247, 0.25);
+}
+
+/* ====================== RIGHT STATUS ITEMS ====================== */
 
 #tray {
-  padding: 4px 6px;
+  padding: 2px 6px;
 }
 
 #tray > .passive {
@@ -99,155 +139,95 @@ window#waybar {
 
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
-  background-color: rgba(249, 71, 71, 0.5);
-  border-radius: 11px;
+  background-color: rgba(255, 69, 58, 0.65);
+  border-radius: 7px;
 }
 
-/* ====================== PACMAN / UPDATES ====================== */
-
 #custom-pacman {
-  min-width: 42px;
-  padding: 4px 8px;
-  font-weight: 500;
-  color: #a6e3a1;
+  font-weight: 600;
+  color: #30d158;
 }
 
 #custom-pacman.warning {
-  color: #f9e2af;
+  color: #ffd60a;
 }
 
 #custom-pacman.critical,
 #custom-pacman.pending-updates {
-  color: #f38ba8;
+  color: #ff453a;
 }
 
-/* ====================== CLOCK ====================== */
-
-#clock {
-  font-weight: 600;
-  padding: 4px 12px;
-  letter-spacing: 0.5px;
-}
-
-/* ====================== TOOLTIPS ====================== */
-
-tooltip {
-  background: rgba(12, 12, 18, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-  color: #e8e8e8;
-}
-
-tooltip label {
-  color: #e8e8e8;
-  padding: 4px 8px;
-}
-
-/* ====================== STATUS MODULES ====================== */
-
-#cpu,
-#memory,
-#temperature,
+#idle_inhibitor,
+#pulseaudio,
 #network,
-#pulseaudio {
-  min-width: 52px;
-  font-weight: 500;
+#battery,
+#custom-spotlight,
+#custom-control-center {
+  font-size: 14px;
+  padding: 2px 7px;
 }
 
-/* Battery states */
+#idle_inhibitor.activated {
+  background: rgba(255, 214, 10, 0.22);
+  color: #ffd60a;
+}
+
+#pulseaudio.muted {
+  color: rgba(245, 245, 247, 0.42);
+}
+
+#network.disconnected {
+  color: #ff453a;
+}
+
 #battery.warning {
-  color: #f9e2af;
+  color: #ffd60a;
 }
 
 #battery.critical {
-  color: #f38ba8;
+  color: #ff453a;
   animation: blink 1s linear infinite;
 }
 
 #battery.full,
-#battery.plugged {
-  color: #a6e3a1;
+#battery.plugged,
+#battery.charging {
+  color: #30d158;
 }
 
 @keyframes blink {
   to { color: #ffffff; }
 }
 
-#battery {
-  padding: 4px 6px;
-  min-width: 48px;
-  font-weight: 500;
+#custom-control-center.notification,
+#custom-control-center.inhibited-notification {
+  color: #ffffff;
 }
 
-/* Temperature warning */
-#temperature.critical {
-  color: #f38ba8;
+#custom-control-center.dnd-notification,
+#custom-control-center.dnd-none,
+#custom-control-center.dnd-inhibited-notification,
+#custom-control-center.dnd-inhibited-none {
+  background: rgba(10, 132, 255, 0.28);
+  color: #64d2ff;
 }
 
-/* Network disconnected */
-#network.disconnected {
-  color: #f38ba8;
+#clock {
+  font-weight: 600;
+  color: #ffffff;
+  padding: 2px 10px 2px 8px;
 }
 
-/* Muted audio */
-#pulseaudio.muted {
-  color: rgba(255, 255, 255, 0.4);
+/* ====================== TOOLTIPS ====================== */
+
+tooltip {
+  background: rgba(24, 24, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  color: #f5f5f7;
 }
 
-/* Idle inhibitor active */
-#idle_inhibitor.activated {
-  color: #f9e2af;
-}
-
-/* ====================== MPRIS ====================== */
-
-#mpris {
-  padding: 4px 13px;
-  font-weight: 500;
-}
-
-#mpris.paused {
-  color: rgba(255, 255, 255, 0.5);
-  font-style: italic;
-}
-
-#mpris.stopped {
-  color: rgba(255, 255, 255, 0.25);
-}
-
-/* ====================== FINE TUNING ====================== */
-
-#idle_inhibitor {
-  padding: 4px 17px 4px 13px;
-}
-
-#custom-notification {
-  padding: 4px 12px;
-}
-
-#custom-notification.notification,
-#custom-notification.inhibited-notification {
-  color: #33ccff;
-}
-
-#custom-notification.dnd-notification,
-#custom-notification.dnd-none,
-#custom-notification.dnd-inhibited-notification,
-#custom-notification.dnd-inhibited-none {
-  color: rgba(249, 226, 175, 0.85);
-}
-
-#custom-power {
-  padding: 4px 13px 4px 11px;
-}
-
-#custom-power:hover,
-*:hover > #custom-power {
-  background: rgba(249, 71, 71, 0.85);
-  color: white;
-  box-shadow: 0 4px 15px rgba(249, 71, 71, 0.4);
-}
-
-window#waybar * {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+tooltip label {
+  color: #f5f5f7;
+  padding: 4px 8px;
 }

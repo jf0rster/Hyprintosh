@@ -5,12 +5,12 @@
 configuration {
     modes:               "drun,window,run";
     show-icons:          true;
-    display-drun:        "Apps";
+    display-drun:        "";
     display-window:      "Windows";
     display-run:         "Run";
     drun-display-format: "{name}";
     matching:            "fuzzy";
-    font:                "JetBrainsMono Nerd Font 12";
+    font:                "Inter 13";
     terminal:            "alacritty";
 }
 

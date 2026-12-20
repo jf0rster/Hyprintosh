@@ -6,11 +6,11 @@ hl.config({
     general = {
         gaps_in          = 4,
         gaps_out         = 8,
-        border_size      = 2,
+        border_size      = 1,
         resize_on_border = true,
         col = {
-            active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = { "rgba(ffffff55)", "rgba(0a84ff55)" }, angle = 45 },
+            inactive_border = "rgba(ffffff18)",
         },
         snap = {
             enabled        = true,
@@ -36,12 +36,13 @@ hl.config({
     },
 
     decoration = {
-        rounding         = 12,
+        rounding         = 14,
         rounding_power   = 3,    -- Squircle corners
         inactive_opacity = 0.94, -- Browsers/video/fullscreen stay opaque via rules
         shadow = {
-            range = 12,
-            color = "rgba(00000055)",
+            range        = 18,
+            render_power = 3,
+            color        = "rgba(00000066)",
         },
         blur = {
             variant = "acrylic",

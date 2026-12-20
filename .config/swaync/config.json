@@ -2,22 +2,45 @@
   "$schema": "/etc/xdg/swaync/configSchema.json",
   "control-center-layer": "top",
   "cssPriority": "user",
-  "control-center-margin-top": 10,
+  "control-center-margin-top": 8,
   "control-center-margin-bottom": 10,
   "control-center-margin-right": 10,
   "timeout": 6,
   "timeout-low": 3,
-  "control-center-width": 380,
-  "notification-window-width": 380,
+  "control-center-width": 370,
+  "notification-window-width": 370,
   "widgets": [
     "title",
     "dnd",
+    "volume",
+    "slider#brightness",
     "mpris",
     "notifications"
   ],
   "widget-config": {
     "title": {
+      "text": "Control Center",
       "button-text": "Clear"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": true
+    },
+    "slider#brightness": {
+      "label": "󰃠",
+      "cmd_getter": "brightnessctl -m 2>/dev/null | awk -F, '{gsub(/%/,\"\",$4); print $4; found=1} END {if(!found) print 100}'",
+      "cmd_setter": "brightnessctl -q set ${value}% 2>/dev/null || true",
+      "min": 5,
+      "max": 100
+    },
+    "mpris": {
+      "autohide": true,
+      "blacklist": ["playerctld"]
     }
   }
 }

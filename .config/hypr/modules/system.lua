@@ -9,6 +9,7 @@ local M = {
     menu           = "rofi -show drun",
     windowSwitcher = "rofi -show window",
     clipboard      = [[cliphist list | rofi -dmenu -display-columns 2 -p "Clipboard" | cliphist decode | wl-copy]],
+    dock           = "~/.config/nwg-dock-hyprland/dock.sh",
 }
 
 -- ── Security Permissions (require restart to apply) ──
@@ -91,6 +92,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("pgrep -x playerctld >/dev/null || playerctld daemon")
     hl.exec_cmd("pgrep -x swaync >/dev/null || swaync")
     hl.exec_cmd("pgrep -x waybar >/dev/null || waybar")
+    hl.exec_cmd(M.dock .. " start")
 
     ensure_service("hyprpolkitagent.service", "hyprpolkitagent", "systemctl --user start hyprpolkitagent.service || /usr/lib/hyprpolkitagent/hyprpolkitagent")
     ensure_service("hyprpaper.service",       "hyprpaper",       "hyprpaper")

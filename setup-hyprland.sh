@@ -63,15 +63,15 @@ done
 
 [[ "$DEPS_ONLY" == true && "$NO_DEPS" == true ]] && error "Cannot combine --deps-only and --no-deps."
 
-# ── Arch extra packages (34) + optional AUR (1) ─
+# ── Arch extra packages (36) + optional AUR (1) ─
 PACKAGES=(
     hyprland hyprland-guiutils hypridle hyprlock hyprpaper hyprpolkitagent
     hyprsunset hyprpicker hyprshutdown xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
-    waybar rofi swaync libnotify
+    waybar nwg-dock-hyprland rofi swaync libnotify
     pipewire pipewire-pulse wireplumber hyprpwcenter ttf-material-symbols-variable playerctl
     cliphist wl-clipboard grim slurp satty jq
     brightnessctl alacritty dolphin
-    ttf-jetbrains-mono-nerd nwg-look qt6ct stow
+    inter-font ttf-jetbrains-mono-nerd nwg-look qt6ct stow
 )
 AUR_PACKAGES=(waybar-updates)
 
@@ -259,7 +259,7 @@ migrate_legacy() {
 # ── 3. Stow & Copy deployment ───────────────────
 prune_dangling_symlinks() {
     local sub link pruned=0
-    for sub in hypr waybar rofi swaync uwsm; do
+    for sub in hypr waybar rofi swaync nwg-dock-hyprland uwsm; do
         [[ -d "$CONFIG_DIR/$sub" ]] || continue
         while IFS= read -r -d '' link; do
             if [[ ! -e "$link" ]] && is_repo_symlink "$link"; then
@@ -335,10 +335,57 @@ deploy_copy() {
 ensure_executable_scripts() {
     local base="$REPO_DIR/.config" dir
     [[ "$DEPLOY_MODE" == "copy" ]] && base="$CONFIG_DIR"
-    for dir in "$base/hypr/scripts" "$base/waybar/scripts"; do
+    for dir in "$base/hypr/scripts" "$base/waybar/scripts" "$base/nwg-dock-hyprland"; do
         [[ -d "$dir" ]] && find "$dir" -maxdepth 1 -type f -name "*.sh" -exec chmod +x {} +
     done
     log "Helper scripts marked executable."
+}
+
+deploy_dock_entries() {
+    local apps_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+    local dock_cmd="$CONFIG_DIR/nwg-dock-hyprland/dock.sh"
+    local dock_pins="${XDG_CACHE_HOME:-$HOME/.cache}/nwg-dock-pinned"
+
+    mkdir -p "$apps_dir" "$(dirname "$dock_pins")"
+
+    cat > "$apps_dir/hyprintosh-home.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Home
+Icon=user-home
+Exec=$dock_cmd open home
+NoDisplay=true
+EOF
+
+    cat > "$apps_dir/hyprintosh-downloads.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Downloads
+Icon=folder-download
+Exec=$dock_cmd open downloads
+NoDisplay=true
+EOF
+
+    cat > "$apps_dir/hyprintosh-trash.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Trash
+Icon=user-trash
+Exec=$dock_cmd open trash
+NoDisplay=true
+EOF
+
+    if [[ ! -f "$dock_pins" ]]; then
+        cat > "$dock_pins" <<'EOF'
+org.kde.dolphin
+Alacritty
+hyprpwcenter
+hyprintosh-home
+hyprintosh-downloads
+hyprintosh-trash
+EOF
+        log "Seeded initial dock pins at $dock_pins."
+    fi
 }
 
 # ── 4. Systemd user services ────────────────────
@@ -391,14 +438,15 @@ if [[ "$DEPS_ONLY" == true ]]; then
     exit 0
 fi
 
-mkdir -p "$CONFIG_DIR/hypr/wallpapers" "$CONFIG_DIR/waybar" "$CONFIG_DIR/rofi" \
-    "$CONFIG_DIR/swaync" "$HOME/Pictures/Screenshots" "$STATE_DIR"
+mkdir -p "$CONFIG_DIR/hypr/wallpapers" "$CONFIG_DIR/waybar" "$CONFIG_DIR/nwg-dock-hyprland" \
+    "$CONFIG_DIR/rofi" "$CONFIG_DIR/swaync" "$HOME/Pictures/Screenshots" "$STATE_DIR"
 
 DEPLOY_MODE="$(resolve_deploy_mode)"
 migrate_legacy
 if [[ "$DEPLOY_MODE" == "copy" ]]; then deploy_copy; else deploy_stow; fi
 printf '%s\n' "$DEPLOY_MODE" > "$MODE_FILE"
 ensure_executable_scripts
+deploy_dock_entries
 enable_services
 
 if (( BACKED_UP == 1 )); then warn "Previous conflicting/legacy files backed up to: $BACKUP_DIR"; fi
@@ -412,7 +460,8 @@ if [[ "$SYNC_MODE" == false ]]; then
     echo "  3. Log out and choose 'Hyprland' in your display manager, or run: start-hyprland"
     echo "  4. Pull future updates anytime with: ./update.sh"
     echo -e "\n${CYAN}Quick tips:${NC}"
-    echo "  Super + Return / Q / D / E  → Terminal / Close / Launcher / Files"
-    echo "  Super + V / S / N / Ctrl+L  → Clipboard / Screenshot / Notifications / Lock"
+    echo "  Super + Return / Q / D / E  → Terminal / Close / Spotlight / Files"
+    echo "  Super + B / W / N / Ctrl+L  → Dock / Menu Bar / Control Center / Lock"
+    echo "  Super + V / S / C           → Clipboard / Screenshot / Color Picker"
     echo "  Super + Shift + G / R / F1  → Gamemode / Reload / Keybind cheatsheet"
 fi

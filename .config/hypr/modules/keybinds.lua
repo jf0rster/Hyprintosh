@@ -48,6 +48,7 @@ hl.bind(mod .. " + ALT + Tab", hl.dsp.group.next(),                             
 hl.bind(mod .. " + V",         hl.dsp.exec_cmd(apps.clipboard),                                   { description = "Clipboard history" })
 hl.bind(mod .. " + CTRL + L",  hl.dsp.exec_cmd("loginctl lock-session"),                          { description = "Lock screen" })
 hl.bind(mod .. " + W",         hl.dsp.exec_cmd("pkill -x waybar || waybar"),                      { description = "Toggle Waybar" })
+hl.bind(mod .. " + B",         hl.dsp.exec_cmd("~/.config/nwg-dock-hyprland/dock.sh toggle"),       { description = "Toggle app dock" })
 hl.bind(mod .. " + N",         hl.dsp.exec_cmd("swaync-client -t -sw"),                           { description = "Toggle notification center" })
 hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -d -sw"),                           { description = "Toggle Do Not Disturb" })
 hl.bind(mod .. " + C",         hl.dsp.exec_cmd("hyprpicker -a"),                                  { description = "Pick color to clipboard" })

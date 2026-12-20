@@ -79,7 +79,15 @@ hl.layer_rule({
     name         = "waybar-blur",
     match        = { namespace = "^waybar$" },
     blur         = true,
-    ignore_alpha = 0.5,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name         = "nwg-dock-blur",
+    match        = { namespace = "^nwg-dock$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+    animation    = "slide left",
 })
 
 hl.layer_rule({

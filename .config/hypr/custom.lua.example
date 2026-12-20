@@ -21,5 +21,9 @@
 -- Opt-in direct scanout for fullscreen games (may cause blanking on some NVIDIA/Intel setups)
 -- hl.config({ render = { direct_scanout = 2 } })
 
+-- Customize or disable the left auto-hide app dock:
+-- Edit ~/.cache/nwg-dock-pinned for pinned apps (or right-click icons in the dock).
+-- Remove the dock.sh start call in modules/system.lua or run: pkill -x nwg-dock-hyprland
+
 -- Extra personal keybind
--- hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "Open browser" })
+-- hl.bind("SUPER + O", hl.dsp.exec_cmd("firefox"), { description = "Open browser" })

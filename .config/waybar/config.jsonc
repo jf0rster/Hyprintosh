@@ -1,19 +1,20 @@
 // -*- mode: jsonc -*-
 // ================================================
-// Hyprintosh — Waybar Config
+// Hyprintosh — Waybar Config (macOS 27 Liquid Glass)
 // ================================================
 {
-  "height": 34,
-  "spacing": 6,
+  "layer": "top",
+  "height": 30,
+  "spacing": 2,
 
   "modules-left": [
+    "custom/logo",
+    "hyprland/window",
     "hyprland/workspaces",
     "mpris"
   ],
 
-  "modules-center": [
-    "hyprland/window"
-  ],
+  "modules-center": [],
 
   "modules-right": [
     "tray",
@@ -21,18 +22,43 @@
     "idle_inhibitor",
     "pulseaudio",
     "network",
-    "cpu",
-    "memory",
-    "temperature",
     "battery",
-    "clock",
-    "custom/notification",
-    "custom/power"
+    "custom/spotlight",
+    "custom/control-center",
+    "clock"
   ],
 
   //////////////////////
   // MODULE CONFIGS
   //////////////////////
+
+  // ── System menu (top-left Arch icon) ─────────
+  "custom/logo": {
+    "format": "",
+    "tooltip-format": "System & Power Menu",
+    "on-click": "~/.config/waybar/scripts/power_menu.sh"
+  },
+
+  // ── Active app name (macOS menu bar style) ───
+  "hyprland/window": {
+    "format": "{class}",
+    "fallback": "Desktop",
+    "max-length": 28,
+    "separate-outputs": true,
+    "tooltip-format": "{title}",
+    "rewrite": {
+      "^org\\.kde\\.dolphin$": "Dolphin",
+      "^Alacritty$": "Alacritty",
+      "^(firefox|org\\.mozilla\\.firefox)$": "Firefox",
+      "^zen$": "Zen",
+      "^google-chrome$": "Chrome",
+      "^chromium$": "Chromium",
+      "^brave-browser$": "Brave",
+      "^hyprpwcenter$": "Audio",
+      "^spotify$": "Spotify",
+      "^code.*$": "VS Code"
+    }
+  },
 
   // ── Workspaces ──────────────────────────────
   "hyprland/workspaces": {
@@ -42,22 +68,16 @@
     "format-icons": {
       "active": "●",
       "default": "○",
-      "urgent": "⚠"
+      "urgent": "●"
     }
-  },
-
-  // ── Active window title ──────────────────────
-  "hyprland/window": {
-    "max-length": 60,
-    "separate-outputs": true
   },
 
   // ── MPRIS media ─────────────────────────────
   "mpris": {
-    "format": "{player_icon} {artist} - {title}",
-    "format-paused": "{player_icon}  {artist} - {title}",
+    "format": "{player_icon} {artist} – {title}",
+    "format-paused": "{player_icon} {title}",
     "tooltip-format": "{title}\nby {artist}\n{album}",
-    "max-length": 50,
+    "max-length": 36,
     "on-scroll-up": "playerctl next",
     "on-scroll-down": "playerctl previous",
     "player-icons": {
@@ -67,129 +87,94 @@
   },
 
   // ── System tray ─────────────────────────────
-  // Shows nm-applet, blueman, etc. Move before clock for visibility.
   "tray": {
-    "spacing": 8
+    "icon-size": 15,
+    "spacing": 10
   },
 
-  // ── Update checker ───────────────────────────
+  // ── Update checker (hidden when up to date) ──
   "custom/pacman": {
     "format": "{icon}{0}",
     "return-type": "json",
     "format-icons": {
       "pending-updates": "󰏔 ",
-      "updated": "󰄬"
+      "updated": ""
     },
     "exec-if": "command -v waybar-updates",
     "exec": "waybar-updates",
-    "interval": 300,
-    "min-length": 3,
-    "max-length": 6
+    "interval": 300
   },
 
-  // ── Idle inhibitor ───────────────────────────
+  // ── Idle inhibitor (coffee cup) ──────────────
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
-      "activated": "󰈈",
-      "deactivated": "󰈉"
+      "activated": "󰅶",
+      "deactivated": "󰛊"
     },
-    "tooltip-format-activated": "Idle inhibitor ON",
-    "tooltip-format-deactivated": "Idle inhibitor OFF"
+    "tooltip-format-activated": "Keep Awake ON",
+    "tooltip-format-deactivated": "Keep Awake OFF"
   },
 
-  // ── Audio ────────────────────────────────────
+  // ── Audio (icon-only monochrome) ─────────────
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁 muted",
+    "format": "{icon}",
+    "format-muted": "󰖁",
     "format-icons": {
       "default": ["󰕿", "󰖀", "󰕾"]
     },
-    // Scroll on the module to change volume
     "scroll-step": 5,
     "on-click": "hyprpwcenter",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "tooltip-format": "{desc} — {volume}%"
   },
 
-  // ── Network ──────────────────────────────────
+  // ── Network (icon-only monochrome) ───────────
   "network": {
-    "format-wifi": "󰖩 {signalStrength}%",
-    "format-ethernet": "󰈀 {ipaddr}",
-    // Interface is up but has no IP yet (common during DHCP / VPN)
-    "format-linked": "󰈀 (no IP)",
-    "format-disconnected": "󰖪 offline",
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰤭",
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr} → {gwaddr}",
     "tooltip-format-ethernet": "{ifname}\n{ipaddr} → {gwaddr}",
     "interval": 30,
     "on-click": "alacritty -e nmtui"
   },
 
-  // ── CPU ──────────────────────────────────────
-  "cpu": {
-    "format": " {usage}%",
-    "tooltip-format": "CPU: {usage}%\nLoad: {load}",
-    "interval": 8
-  },
-
-  // ── Memory ───────────────────────────────────
-  "memory": {
-    "format": " {used:0.1f}G",
-    "tooltip-format": "Used: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G",
-    "interval": 8
-  },
-
-  // ── Temperature ──────────────────────────────
-  "temperature": {
-    "critical-threshold": 80,
-    "format": "{temperatureC}°C {icon}",
-    "format-icons": ["", "", ""],
-    "tooltip-format": "CPU temp: {temperatureC}°C",
-    "interval": 8
-  },
-
-  // ── Battery ──────────────────────────────────
+  // ── Battery (icon-only monochrome) ───────────
   "battery": {
     "states": {
       "warning": 30,
       "critical": 15
     },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-plugged": "󰚥 {capacity}%",
-    // Distinct state when fully charged and plugged in
-    "format-full": "󰁹 full",
+    "format": "{icon}",
+    "format-charging": "󰂄",
+    "format-plugged": "󰚥",
+    "format-full": "󰁹",
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "tooltip-format": "{timeTo}\nHealth: {health}%",
+    "tooltip-format": "{capacity}% — {timeTo}\nHealth: {health}%",
     "interval": 30
   },
 
-  // ── Clock ────────────────────────────────────
-  "clock": {
-    "format": "󰥔 {:%H:%M}",
-    "format-alt": "󰃭 {:%Y-%m-%d}",
-    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
-    "calendar": {
-      "format": {
-        "months": "<span color='#cdd6f4'><b>{}</b></span>",
-        "weeks": "<span color='#89dceb'><b>W{}</b></span>",
-        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
-      }
-    }
+  // ── Spotlight search (Rofi) ──────────────────
+  "custom/spotlight": {
+    "format": "",
+    "tooltip-format": "Spotlight (Super + D)",
+    "on-click": "rofi -show drun"
   },
 
-  // ── Notification Center (SwayNC) ─────────────
-  "custom/notification": {
+  // ── Control Center (SwayNC) ──────────────────
+  "custom/control-center": {
     "tooltip": false,
     "format": "{icon}",
     "format-icons": {
-      "notification": "󰂚<span foreground='#f38ba8'><sup>●</sup></span>",
-      "none": "󰂜",
-      "dnd-notification": "󰂛<span foreground='#f38ba8'><sup>●</sup></span>",
+      "notification": "󰕮<span foreground='#0a84ff'><sup>●</sup></span>",
+      "none": "󰕮",
+      "dnd-notification": "󰂛<span foreground='#0a84ff'><sup>●</sup></span>",
       "dnd-none": "󰂛",
-      "inhibited-notification": "󰂚<span foreground='#f38ba8'><sup>●</sup></span>",
-      "inhibited-none": "󰂜",
-      "dnd-inhibited-notification": "󰂛<span foreground='#f38ba8'><sup>●</sup></span>",
+      "inhibited-notification": "󰕮<span foreground='#0a84ff'><sup>●</sup></span>",
+      "inhibited-none": "󰕮",
+      "dnd-inhibited-notification": "󰂛<span foreground='#0a84ff'><sup>●</sup></span>",
       "dnd-inhibited-none": "󰂛"
     },
     "return-type": "json",
@@ -200,10 +185,17 @@
     "escape": true
   },
 
-  // ── Power menu ───────────────────────────────
-  "custom/power": {
-    "format": "⏻",
-    "tooltip": false,
-    "on-click": "~/.config/waybar/scripts/power_menu.sh"
+  // ── Clock (macOS menu bar date & time) ───────
+  "clock": {
+    "format": "{:%a %d. %b  %H:%M}",
+    "format-alt": "{:%Y-%m-%d  %H:%M}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "format": {
+        "months": "<span color='#f5f5f7'><b>{}</b></span>",
+        "weeks": "<span color='#64d2ff'><b>W{}</b></span>",
+        "today": "<span color='#0a84ff'><b><u>{}</u></b></span>"
+      }
+    }
   }
 }

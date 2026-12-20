@@ -147,6 +147,10 @@ if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && command -v hyprctl &>/dev/null
             || pkill -SIGUSR2 -x waybar 2>/dev/null || true
         log "Waybar reloaded."
     fi
+    if changed_match '^\.config/nwg-dock-hyprland/' && pgrep -x nwg-dock-hyprland &>/dev/null; then
+        "${XDG_CONFIG_HOME:-$HOME/.config}/nwg-dock-hyprland/dock.sh" restart
+        log "App dock reloaded."
+    fi
     if changed_match '^\.config/swaync/' && pgrep -x swaync &>/dev/null && command -v swaync-client &>/dev/null; then
         swaync-client -R -sw >/dev/null 2>&1 || true
         swaync-client -rs -sw >/dev/null 2>&1 || true

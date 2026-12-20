@@ -1,0 +1,45 @@
+/* ================================================
+ * Hyprintosh — nwg-dock-hyprland Liquid Glass Theme
+ * macOS 27 frosted floating vertical capsule
+ * ================================================ */
+
+window {
+  background: rgba(24, 24, 34, 0.56);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+#box {
+  padding: 8px 6px;
+}
+
+#active {
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+}
+
+button,
+image {
+  background: none;
+  border-style: none;
+  box-shadow: none;
+  color: #f5f5f7;
+}
+
+button {
+  padding: 5px;
+  margin: 2px 0;
+  border-radius: 12px;
+  font-family: "SF Pro Text", "Inter", sans-serif;
+  font-size: 12px;
+  transition: background-color 150ms ease;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+button:focus {
+  box-shadow: none;
+}
