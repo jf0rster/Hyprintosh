@@ -63,17 +63,16 @@ done
 
 [[ "$DEPS_ONLY" == true && "$NO_DEPS" == true ]] && error "Cannot combine --deps-only and --no-deps."
 
-# ── Arch extra packages (40) + optional AUR (1) ─
+# ── Official Arch packages (42: core/extra, zero AUR) ─
 PACKAGES=(
     hyprland hyprland-guiutils hypridle hyprlock hyprpaper hyprpolkitagent
     hyprsunset hyprpicker hyprshutdown xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     waybar nwg-dock-hyprland rofi swaync libnotify
     pipewire pipewire-pulse wireplumber hyprpwcenter ttf-material-symbols-variable playerctl
-    cliphist wl-clipboard wl-clip-persist grim slurp satty jq
+    cliphist wl-clipboard wl-clip-persist grim slurp satty jq pacman-contrib fakeroot
     brightnessctl alacritty dolphin
     inter-font ttf-jetbrains-mono-nerd adw-gtk-theme papirus-icon-theme breeze-cursors nwg-look qt6ct stow
 )
-AUR_PACKAGES=(waybar-updates)
 
 # ── Pure-sysfs GPU acceleration package detection ─
 # Reads cached sysfs attributes only (never lspci, which wakes suspended dGPUs).
@@ -205,25 +204,6 @@ install_dependencies() {
     else
         log "Syncing system and installing Arch official packages..."
         sudo pacman -Syu --needed --noconfirm "${all_pkgs[@]}"
-    fi
-
-    local aur_helper="" helper pkg missing_aur=()
-    for helper in yay paru; do
-        if command -v "$helper" &>/dev/null; then aur_helper="$helper"; break; fi
-    done
-    for pkg in "${AUR_PACKAGES[@]}"; do
-        pacman -Q "$pkg" &>/dev/null || missing_aur+=("$pkg")
-    done
-
-    if (( ${#missing_aur[@]} > 0 )); then
-        if [[ -n "$aur_helper" ]]; then
-            log "Installing AUR packages via $aur_helper: ${missing_aur[*]}..."
-            "$aur_helper" -S --needed --noconfirm "${missing_aur[@]}"
-        else
-            warn "No AUR helper (yay/paru) found — skipping optional AUR packages (${missing_aur[*]})."
-        fi
-    elif [[ "$SYNC_MODE" == true ]]; then
-        log "Optional AUR packages already installed."
     fi
 }
 
